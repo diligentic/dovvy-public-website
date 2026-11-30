@@ -1,4 +1,3 @@
-// Text mirrors legal/*.md. Update both together.
 export function PrivacyPolicy() {
   return (
     <div className="prose">
