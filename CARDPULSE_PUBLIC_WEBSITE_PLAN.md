@@ -1,23 +1,23 @@
-# CardPulse Public Website Plan
+# Dovvy Public Website Plan
 
 ## 1. Purpose
 
-Build a public marketing website at `cardpulse.com` that explains CardPulse, demonstrates the complete scan-to-follow-up workflow, and converts visitors into Free-tier users or paid subscribers. Keep the product application and installable Progressive Web App (PWA) at `app.cardpulse.com`.
+Build a public marketing website at `Dovvy.com` that explains Dovvy, demonstrates the complete scan-to-follow-up workflow, and converts visitors into Free-tier users or paid subscribers. Keep the product application and installable Progressive Web App (PWA) at `app.Dovvy.com`.
 
-The website must position CardPulse as a follow-up product, not merely a business-card scanner.
+The website must position Dovvy as a follow-up product, not merely a business-card scanner.
 
 Primary promise:
 
 > Scan the cards you collected, check the details, and get a ready-to-review follow-up draft for each contact.
 
-The public website must not claim that CardPulse sends email automatically. CardPulse creates drafts; the user reviews and sends them.
+The public website must not claim that Dovvy sends email automatically. Dovvy creates drafts; the user reviews and sends them.
 
 ## 2. Launch decisions
 
 The following decisions are fixed for the initial public launch:
 
-- Host the public marketing website at `cardpulse.com`.
-- Host the product application and PWA at `app.cardpulse.com`.
+- Host the public marketing website at `Dovvy.com`.
+- Host the product application and PWA at `app.Dovvy.com`.
 - Treat them as separate deployments with separate origin-specific configuration.
 - Publish a Pricing page from day one.
 - Offer a monthly subscription, not a per-event plan.
@@ -31,9 +31,9 @@ The following decisions are fixed for the initial public launch:
 - Allow paid subscribers to cancel at any time.
 - Do not provide refunds, except where required by law.
 - Display the C$13.99 price before GST and add applicable GST at checkout.
-- Offer browser-based PWA installation; do not represent CardPulse as an App Store or Play Store download.
+- Offer browser-based PWA installation; do not represent Dovvy as an App Store or Play Store download.
 - Keep the web product fully usable in a normal browser when installation is unavailable or declined.
-- CardPulse requires an internet connection. Installation does not create offline scanning, contact, or outreach functionality.
+- Dovvy requires an internet connection. Installation does not create offline scanning, contact, or outreach functionality.
 
 ## 3. Target customer
 
@@ -59,19 +59,19 @@ Turn collected business cards into follow-ups that actually get started.
 1. Process a single card or a stack of up to 10.
 2. Review and correct important details before saving.
 3. Create personalized follow-up drafts for Gmail.
-4. Keep an accessible contact record in CardPulse, Google Sheets, CSV, or Excel.
-5. Install CardPulse from the browser for convenient access from a phone or computer.
+4. Keep an accessible contact record in Dovvy, Google Sheets, CSV, or Excel.
+5. Install Dovvy from the browser for convenient access from a phone or computer.
 
 ### Claims the website may make
 
-- CardPulse supports single-card and batch scanning.
+- Dovvy supports single-card and batch scanning.
 - A batch can contain up to 10 card images.
 - Users can review and edit extracted details.
-- CardPulse can handle duplicates by updating a contact or creating a separate one.
+- Dovvy can handle duplicates by updating a contact or creating a separate one.
 - Contacts can be synced to the user's Google Sheet.
 - Follow-up drafts can be saved to or opened in Gmail.
-- CardPulse does not retain business-card photos after the browser review step.
-- CardPulse can be installed as a PWA on supported devices and browsers.
+- Dovvy does not retain business-card photos after the browser review step.
+- Dovvy can be installed as a PWA on supported devices and browsers.
 - The installed PWA requires an internet connection for product functionality.
 
 ### Claims to avoid until proven or legally approved
@@ -88,66 +88,66 @@ Turn collected business cards into follow-ups that actually get started.
 
 The architecture is fixed:
 
-- `cardpulse.com` is the public marketing website.
-- `app.cardpulse.com` is the product application and installable PWA.
+- `Dovvy.com` is the public marketing website.
+- `app.Dovvy.com` is the product application and installable PWA.
 
 The two origins should be deployed and configured independently. The marketing website must not register the product service worker or expose authenticated product functionality.
 
-Use `https://cardpulse.com` as the canonical marketing origin and permanently redirect `https://www.cardpulse.com` to it. Do not redirect `app.cardpulse.com` through the marketing origin.
+Use `https://Dovvy.com` as the canonical marketing origin and permanently redirect `https://www.Dovvy.com` to it. Do not redirect `app.Dovvy.com` through the marketing origin.
 
-### 5.1 Marketing website: `cardpulse.com`
-
-| URL | Purpose | Access |
-|---|---|---|
-| `https://cardpulse.com/` | Public marketing homepage | Public |
-| `https://cardpulse.com/how-it-works` | Detailed product workflow | Public |
-| `https://cardpulse.com/pricing` | Subscription offer and pricing FAQ | Public |
-| `https://cardpulse.com/privacy-security` | Plain-language data and permission explanation | Public |
-| `https://cardpulse.com/about` | Company and product story | Public |
-| `https://cardpulse.com/contact` | Sales, support, and general enquiries | Public |
-| `https://cardpulse.com/privacy` | Privacy Policy | Public |
-| `https://cardpulse.com/terms` | Terms of Service and subscription terms | Public |
-| `https://cardpulse.com/data-deletion` | Account and data deletion instructions | Public |
-
-The marketing website's **Install App** links should point to `https://app.cardpulse.com/install`. A page on `cardpulse.com` cannot invoke the install prompt for the PWA on `app.cardpulse.com`, because PWA installation is tied to the app origin.
-
-### 5.2 Product application: `app.cardpulse.com`
+### 5.1 Marketing website: `Dovvy.com`
 
 | URL | Purpose | Access |
 |---|---|---|
-| `https://app.cardpulse.com/` | Contacts dashboard | Protected |
-| `https://app.cardpulse.com/scan` | Single-card scanning | Protected |
-| `https://app.cardpulse.com/scan/bulk` | Batch scanning | Protected |
-| `https://app.cardpulse.com/outreach` | Follow-up draft creation | Protected |
-| `https://app.cardpulse.com/install` | Device-aware PWA installation page | Public |
-| `https://app.cardpulse.com/login` | Sign in | Public |
-| `https://app.cardpulse.com/signup` | Create account and begin subscription flow | Public |
-| `https://app.cardpulse.com/forgot-password` | Request password reset | Public |
-| `https://app.cardpulse.com/reset-password` | Complete password reset | Public/token-gated |
+| `https://Dovvy.com/` | Public marketing homepage | Public |
+| `https://Dovvy.com/how-it-works` | Detailed product workflow | Public |
+| `https://Dovvy.com/pricing` | Subscription offer and pricing FAQ | Public |
+| `https://Dovvy.com/privacy-security` | Plain-language data and permission explanation | Public |
+| `https://Dovvy.com/about` | Company and product story | Public |
+| `https://Dovvy.com/contact` | Sales, support, and general enquiries | Public |
+| `https://Dovvy.com/privacy` | Privacy Policy | Public |
+| `https://Dovvy.com/terms` | Terms of Service and subscription terms | Public |
+| `https://Dovvy.com/data-deletion` | Account and data deletion instructions | Public |
+
+The marketing website's **Install App** links should point to `https://app.Dovvy.com/install`. A page on `Dovvy.com` cannot invoke the install prompt for the PWA on `app.Dovvy.com`, because PWA installation is tied to the app origin.
+
+### 5.2 Product application: `app.Dovvy.com`
+
+| URL | Purpose | Access |
+|---|---|---|
+| `https://app.Dovvy.com/` | Contacts dashboard | Protected |
+| `https://app.Dovvy.com/scan` | Single-card scanning | Protected |
+| `https://app.Dovvy.com/scan/bulk` | Batch scanning | Protected |
+| `https://app.Dovvy.com/outreach` | Follow-up draft creation | Protected |
+| `https://app.Dovvy.com/install` | Device-aware PWA installation page | Public |
+| `https://app.Dovvy.com/login` | Sign in | Public |
+| `https://app.Dovvy.com/signup` | Create account and begin subscription flow | Public |
+| `https://app.Dovvy.com/forgot-password` | Request password reset | Public |
+| `https://app.Dovvy.com/reset-password` | Complete password reset | Public/token-gated |
 
 The existing application routes can remain unchanged. The public marketing site is a separate website; it does not require moving the dashboard away from `/` on the app subdomain.
 
 ### 5.3 Cross-domain rules
 
-- Marketing **Sign In** links to `https://app.cardpulse.com/login`.
-- Marketing **Start Free** and **Choose Monthly** links go to `https://app.cardpulse.com/signup`, preserve the selected tier/campaign attribution, and never trust client-provided price data.
-- Marketing **Install App** links to `https://app.cardpulse.com/install`.
-- Checkout success, cancellation, OAuth, password-reset, and authenticated redirects return to `app.cardpulse.com`, not `cardpulse.com`.
-- Auth/session cookies should be host-only for `app.cardpulse.com` unless a documented requirement proves otherwise. Do not expose authentication cookies to the marketing origin.
+- Marketing **Sign In** links to `https://app.Dovvy.com/login`.
+- Marketing **Start Free** and **Choose Monthly** links go to `https://app.Dovvy.com/signup`, preserve the selected tier/campaign attribution, and never trust client-provided price data.
+- Marketing **Install App** links to `https://app.Dovvy.com/install`.
+- Checkout success, cancellation, OAuth, password-reset, and authenticated redirects return to `app.Dovvy.com`, not `Dovvy.com`.
+- Auth/session cookies should be host-only for `app.Dovvy.com` unless a documented requirement proves otherwise. Do not expose authentication cookies to the marketing origin.
 - Use `Secure`, `HttpOnly`, and an appropriate `SameSite` policy for server-managed session cookies. Do not solve cross-subdomain navigation by broadening JavaScript-readable cookie scope.
 - Configure OAuth authorized origins and redirect URIs for the production app origin and actual backend callback URLs.
-- Configure the backend CORS allowlist for `https://app.cardpulse.com`. The marketing origin should not call authenticated product APIs.
-- Keep the PWA manifest, service worker, install icons, and offline fallback on `app.cardpulse.com` only.
+- Configure the backend CORS allowlist for `https://app.Dovvy.com`. The marketing origin should not call authenticated product APIs.
+- Keep the PWA manifest, service worker, install icons, and offline fallback on `app.Dovvy.com` only.
 
 ## 6. Global navigation and footer
 
 ### Desktop navigation
 
-Left: CardPulse logo  
+Left: Dovvy logo  
 Links: **How It Works · Pricing · Install App · Privacy · About**  
 Actions: **Sign In · Start Free**
 
-`Start Free` is the primary action and links to `https://app.cardpulse.com/signup` with the Free tier selected. `Install App` is a secondary action and links to `https://app.cardpulse.com/install` for the device-aware installation experience. `Sign In` links to `https://app.cardpulse.com/login`.
+`Start Free` is the primary action and links to `https://app.Dovvy.com/signup` with the Free tier selected. `Install App` is a secondary action and links to `https://app.Dovvy.com/install` for the device-aware installation experience. `Sign In` links to `https://app.Dovvy.com/login`.
 
 ### Mobile navigation
 
@@ -157,7 +157,7 @@ Use a compact menu with the same destinations. Keep `Start Free` visible as the 
 
 Include:
 
-- Short CardPulse description
+- Short Dovvy description
 - How It Works
 - Pricing
 - Install App
@@ -173,7 +173,7 @@ Include:
 
 ## 7. Homepage plan
 
-The homepage should tell one progressive story: missed follow-up, CardPulse workflow, product proof, trust, price, and next action.
+The homepage should tell one progressive story: missed follow-up, Dovvy workflow, product proof, trust, price, and next action.
 
 ### 7.1 Hero
 
@@ -248,7 +248,7 @@ Illustrate the selected launch segment first. Do not create the impression that 
 
 Explain:
 
-- Card photos are used during processing and review but are not stored by CardPulse.
+- Card photos are used during processing and review but are not stored by Dovvy.
 - Users review details before saving.
 - Contacts can be placed in the user's Google Sheet.
 - Drafts go to or open in the user's Gmail.
@@ -256,23 +256,23 @@ Explain:
 
 Link to `/privacy-security` and the formal Privacy Policy.
 
-### 7.8 Install CardPulse
+### 7.8 Install Dovvy
 
 Use a device mockup and a short value statement:
 
-> **Keep CardPulse one tap away.** Install it from your browser for an app-like window and a home-screen or desktop icon.
+> **Keep Dovvy one tap away.** Install it from your browser for an app-like window and a home-screen or desktop icon.
 
 Behavior:
 
 - If a direct browser install prompt is available, show **Install App**.
 - On iPhone/iPad or where direct prompting is unavailable, show **How to Install**.
-- If CardPulse is already running in standalone mode, replace the action with **Open CardPulse** or hide the install promotion.
+- If Dovvy is already running in standalone mode, replace the action with **Open Dovvy** or hide the install promotion.
 
 Always include:
 
-> Internet connection required. CardPulse is not currently distributed through the Apple App Store or Google Play Store.
+> Internet connection required. Dovvy is not currently distributed through the Apple App Store or Google Play Store.
 
-Link to `https://app.cardpulse.com/install` for the actual install prompt and full instructions.
+Link to `https://app.Dovvy.com/install` for the actual install prompt and full instructions.
 
 ### 7.9 Pricing preview
 
@@ -282,11 +282,11 @@ Show two compact pricing cards:
 > **C$0**  
 > 10 business-card scans.
 
-> **CardPulse Monthly**  
+> **Dovvy Monthly**  
 > **C$13.99/month**  
 > 100 business-card scans per billing month, automatic research, follow-up drafts, Google integrations, and exports.
 
-CTAs: **View Pricing**, **Start Free**, and **Choose Monthly**, with signup actions linking to `https://app.cardpulse.com/signup` and preserving the selected tier.
+CTAs: **View Pricing**, **Start Free**, and **Choose Monthly**, with signup actions linking to `https://app.Dovvy.com/signup` and preserving the selected tier.
 
 Add:
 
@@ -298,11 +298,11 @@ Do not add a monthly/annual toggle, more tiers, a per-event option, or a disable
 
 The homepage FAQ should answer the six strongest objections:
 
-1. Does CardPulse send emails automatically?
+1. Does Dovvy send emails automatically?
 2. Are card photos retained?
 3. Can I scan several cards at once?
-4. Does CardPulse work with Outlook?
-5. Can I install CardPulse on my phone?
+4. Does Dovvy work with Outlook?
+5. Can I install Dovvy on my phone?
 6. Does the installed app work offline?
 
 Link to the relevant detailed pages where appropriate.
@@ -328,7 +328,7 @@ Sections:
 4. Review extracted details, QR information, and multiple people where present.
 5. Correct details and add notes.
 6. Review duplicate-contact choices.
-7. Save to CardPulse and optionally Google Sheets.
+7. Save to Dovvy and optionally Google Sheets.
 8. Generate a personalized follow-up draft.
 9. Save to or open in Gmail.
 10. Review and send the message yourself.
@@ -336,9 +336,9 @@ Sections:
 
 Include a prominent clarification:
 
-> CardPulse creates drafts. It never sends email automatically.
+> Dovvy creates drafts. It never sends email automatically.
 
-End with a Pricing link on `cardpulse.com` and a signup CTA to `https://app.cardpulse.com/signup`.
+End with a Pricing link on `Dovvy.com` and a signup CTA to `https://app.Dovvy.com/signup`.
 
 ## 9. Pricing page
 
@@ -354,7 +354,7 @@ Supporting copy:
 
 ### 9.2 Launch plans
 
-Present the Free tier first and visually recommend CardPulse Monthly for regular networkers.
+Present the Free tier first and visually recommend Dovvy Monthly for regular networkers.
 
 #### Free
 
@@ -365,11 +365,11 @@ Includes:
 - 10 business-card scans
 - Browser and installable PWA access
 
-CTA: **Start Free**, linking to `https://app.cardpulse.com/signup` with the Free tier selected.
+CTA: **Start Free**, linking to `https://app.Dovvy.com/signup` with the Free tier selected.
 
 The team must still decide whether the 10 scans are a one-time account allowance or reset on a schedule, and which paid-plan features are available on Free. Do not publish a reset period, feature parity, or payment-card requirement until those rules are implemented.
 
-#### CardPulse Monthly
+#### Dovvy Monthly
 
 **C$13.99/month, excluding GST**
 
@@ -386,7 +386,7 @@ Includes:
 - CSV and Excel export
 - Installable PWA access
 
-CTA: **Choose Monthly**, linking to `https://app.cardpulse.com/signup` with the Monthly tier selected.
+CTA: **Choose Monthly**, linking to `https://app.Dovvy.com/signup` with the Monthly tier selected.
 
 Required notes:
 
@@ -449,7 +449,7 @@ The Free tier is a plan, not a time-limited free trial. Do not call it a trial u
 
 ### 10.1 Purpose
 
-The real installation page must live at `https://app.cardpulse.com/install`, on the same origin as the product manifest and service worker. `cardpulse.com` may explain that CardPulse is installable, but its install actions must navigate to the app origin before attempting installation.
+The real installation page must live at `https://app.Dovvy.com/install`, on the same origin as the product manifest and service worker. `Dovvy.com` may explain that Dovvy is installable, but its install actions must navigate to the app origin before attempting installation.
 
 The installation experience must progressively enhance the website:
 
@@ -462,11 +462,11 @@ The installation experience must progressively enhance the website:
 
 Provide installation access from:
 
-- Marketing navigation: **Install App**, linking to `https://app.cardpulse.com/install`
-- Marketing homepage install section, linking to `https://app.cardpulse.com/install`
+- Marketing navigation: **Install App**, linking to `https://app.Dovvy.com/install`
+- Marketing homepage install section, linking to `https://app.Dovvy.com/install`
 - Signed-in account/navigation menu
 - A contextual prompt after the user completes a meaningful action, such as their first successful scan
-- The public `https://app.cardpulse.com/install` route
+- The public `https://app.Dovvy.com/install` route
 
 Do not show aggressive install prompts immediately on first page load. Purchase/signup remains the primary marketing action.
 
@@ -476,7 +476,7 @@ Do not show aggressive install prompts immediately on first page load. Purchase/
 
 Recommended instructions:
 
-1. Open CardPulse in Safari.
+1. Open Dovvy in Safari.
 2. Tap the Share button.
 3. Choose **Add to Home Screen**.
 4. Turn on **Open as Web App** when the option is shown.
@@ -496,7 +496,7 @@ If the direct prompt is available, use it. Otherwise instruct users to use the i
 
 Show:
 
-> CardPulse still works in this browser. For the most reliable installation experience, open this page in a supported browser or follow your browser's “install app” or “add to home screen” option.
+> Dovvy still works in this browser. For the most reliable installation experience, open this page in a supported browser or follow your browser's “install app” or “add to home screen” option.
 
 Never block access because installation is unavailable.
 
@@ -507,7 +507,7 @@ Never block access because installation is unavailable.
 - Clicking the button opens the browser-controlled confirmation prompt.
 - Dismissing the prompt does not trap or repeatedly nag the user.
 - Installed mode hides install promotions.
-- The installed icon launches CardPulse at `https://app.cardpulse.com/` in standalone mode.
+- The installed icon launches Dovvy at `https://app.Dovvy.com/` in standalone mode.
 - Signed-out installed users reach a valid sign-in flow and return to the app dashboard afterward.
 - iPhone/iPad users receive accurate manual instructions.
 - Unsupported browsers receive instructions without losing normal website access.
@@ -524,10 +524,10 @@ Cover:
 - Why each Google permission is requested
 - Where contact records are stored
 - What is sent to AI
-- The fact that CardPulse does not retain card photos
+- The fact that Dovvy does not retain card photos
 - How users disconnect Google services
 - How users request account/data deletion
-- The distinction between CardPulse contacts, Google Sheets, and Gmail data
+- The distinction between Dovvy contacts, Google Sheets, and Gmail data
 - A link to the formal Privacy Policy
 
 Do not promise data residency, retention periods, or regulatory compliance until verified and reflected in the legal documents and implementation.
@@ -536,9 +536,9 @@ Do not promise data residency, retention periods, or regulatory compliance until
 
 Keep this page brief and credible:
 
-- The networking follow-up problem CardPulse is solving
+- The networking follow-up problem Dovvy is solving
 - Why the product continues beyond scanning
-- The company/team behind CardPulse
+- The company/team behind Dovvy
 - The Canadian launch focus
 - Contact information
 
@@ -561,24 +561,24 @@ Show an expected response window only if the team can consistently meet it. Prot
 Recommended conversion paths:
 
 ```text
-cardpulse.com marketing page
+Dovvy.com marketing page
     -> Start Free or Choose Monthly
-    -> app.cardpulse.com/signup
+    -> app.Dovvy.com/signup
     -> Create account / sign in on the app origin
     -> Free: activate the 10-scan Free tier
     -> Monthly: confirm C$13.99/month plus GST and terms
                 -> Stripe-hosted or secure checkout
                 -> Payment success
-    -> Return to app.cardpulse.com for product onboarding
+    -> Return to app.Dovvy.com for product onboarding
     -> First scan
     -> Contextual install suggestion
 ```
 
 Installation must not be required before signup or payment. A user may install before or after subscribing, but protected features still require a valid account and subscription.
 
-Preserve approved campaign attribution when moving from `cardpulse.com` to `app.cardpulse.com`, but never accept a client-provided amount or price identifier as authoritative. The server must select the approved Stripe price.
+Preserve approved campaign attribution when moving from `Dovvy.com` to `app.Dovvy.com`, but never accept a client-provided amount or price identifier as authoritative. The server must select the approved Stripe price.
 
-Define how authentication and checkout recovery work if the browser reloads, OAuth changes the tab, payment is cancelled, or the user opens the installed PWA midway through onboarding. All authenticated recovery destinations belong on `app.cardpulse.com`.
+Define how authentication and checkout recovery work if the browser reloads, OAuth changes the tab, payment is cancelled, or the user opens the installed PWA midway through onboarding. All authenticated recovery destinations belong on `app.Dovvy.com`.
 
 ## 15. Content and design direction
 
@@ -628,7 +628,7 @@ Initial search themes:
 
 Add structured data only where it accurately represents the content. Pricing/product structured data must match the visible C$0 Free tier and C$13.99 CAD Monthly offer, including that GST is additional where the schema supports it without ambiguity.
 
-All public marketing pages on `cardpulse.com` should use the marketing sitemap and intended indexing rules. The entire `app.cardpulse.com` origin—including install, authentication, callback, checkout-result, account, and product pages—should default to `noindex` and should not appear in the marketing XML sitemap.
+All public marketing pages on `Dovvy.com` should use the marketing sitemap and intended indexing rules. The entire `app.Dovvy.com` origin—including install, authentication, callback, checkout-result, account, and product pages—should default to `noindex` and should not appear in the marketing XML sitemap.
 
 ## 17. Analytics
 
@@ -648,7 +648,7 @@ Track the funnel without recording contact/card contents:
 - App launched in standalone mode
 - First successful scan
 
-Use either separate analytics properties/streams for `cardpulse.com` and `app.cardpulse.com`, or an explicitly configured cross-domain setup. Preserve only the minimum attribution needed for funnel reporting. Do not share authentication cookies with the marketing site, and do not place email addresses or other user identifiers in cross-domain query parameters.
+Use either separate analytics properties/streams for `Dovvy.com` and `app.Dovvy.com`, or an explicitly configured cross-domain setup. Preserve only the minimum attribution needed for funnel reporting. Do not share authentication cookies with the marketing site, and do not place email addresses or other user identifiers in cross-domain query parameters.
 
 Never place extracted names, emails, phone numbers, card images, notes, draft bodies, or other user contact data into analytics events.
 
@@ -670,12 +670,12 @@ The subscription and data lifecycle must follow these approved rules:
 - Subscribers may cancel at any time.
 - Once cancellation becomes effective, the former subscriber cannot access or export contacts.
 - The cancellation flow must warn the user to export needed data before the effective cancellation time.
-- CardPulse automatically deletes the account's stored data after a fixed post-cancellation retention period.
+- Dovvy automatically deletes the account's stored data after a fixed post-cancellation retention period.
 - The exact retention period remains TBD and must be implemented, stated in the cancellation flow, Terms, Privacy Policy, and data-deletion documentation before paid launch.
 - Payments are non-refundable except where required by law.
 - C$13.99 excludes GST; the applicable GST is added at checkout.
 
-Before making public privacy or outreach claims, complete the planned Canadian privacy/CASL legal review. CardPulse should say that users decide whether they may contact someone; it should not promise legal compliance.
+Before making public privacy or outreach claims, complete the planned Canadian privacy/CASL legal review. Dovvy should say that users decide whether they may contact someone; it should not promise legal compliance.
 
 ## 19. Confirmed policies and remaining decisions
 
@@ -703,7 +703,7 @@ Before making public privacy or outreach claims, complete the planned Canadian p
 1. Decide whether the 10 Free scans are lifetime or reset on a defined schedule.
 2. Decide which features are included in Free beyond scanning/PWA access.
 3. Decide whether Free requires a payment card.
-4. Confirm that reaching 10 Free scans blocks scanning and presents an upgrade to CardPulse Monthly.
+4. Confirm that reaching 10 Free scans blocks scanning and presents an upgrade to Dovvy Monthly.
 5. Decide whether paid cancellation is immediate or effective at the end of the current billing period.
 6. Set the fixed post-cancellation data-retention period.
 7. Decide whether follow-up draft generation is unlimited or receives a usage limit.
@@ -715,7 +715,7 @@ Engineering must not infer these remaining rules. Product must approve them, and
 
 ### Phase 1: Foundations
 
-- Provision `cardpulse.com` for the separate marketing deployment and `app.cardpulse.com` for the existing product deployment.
+- Provision `Dovvy.com` for the separate marketing deployment and `app.Dovvy.com` for the existing product deployment.
 - Keep the existing product routes on the app subdomain and ensure the app dashboard remains at `/` there.
 - Configure DNS, TLS, environment variables, allowed origins, canonical URLs, and deployment ownership for both hosts.
 - Update marketing links, app redirects, OAuth callbacks, checkout return URLs, password-reset URLs, and tests for the production origins.
@@ -724,20 +724,20 @@ Engineering must not infer these remaining rules. Product must approve them, and
 - Implement plan entitlements and atomic scan metering for the 10-scan Free tier and 100-scan Monthly tier.
 - Implement the approved failed-extraction, retry, research-rerun, no-rollover, and exhausted-allowance rules.
 - Implement Stripe subscription state, GST handling, and paid entitlement enforcement.
-- Verify the PWA manifest, service worker, and install assets are served only by `app.cardpulse.com` and launch its `/` route.
+- Verify the PWA manifest, service worker, and install assets are served only by `app.Dovvy.com` and launch its `/` route.
 
 ### Phase 2: Public website
 
-- Build the separate `cardpulse.com` project/deployment and its global header/footer.
+- Build the separate `Dovvy.com` project/deployment and its global header/footer.
 - Build Home, How It Works, Pricing, Privacy & Security, About, and Contact on the marketing origin.
-- Make marketing Install App links open `https://app.cardpulse.com/install`; do not implement a second PWA on the marketing origin.
+- Make marketing Install App links open `https://app.Dovvy.com/install`; do not implement a second PWA on the marketing origin.
 - Add Privacy Policy, Terms, and Data Deletion pages.
 - Add responsive product demonstrations and final approved copy.
 - Add SEO metadata and sharing images.
 
 ### Phase 3: Installation experience
 
-- Add the public `/install` route to `app.cardpulse.com` and implement the direct-install controller there.
+- Add the public `/install` route to `app.Dovvy.com` and implement the direct-install controller there.
 - Add device-aware fallback instructions.
 - Add installed-mode detection and post-first-scan promotion.
 - Verify standalone authentication, navigation, and OAuth.
@@ -763,16 +763,16 @@ Engineering must not infer these remaining rules. Product must approve them, and
 
 The public website is ready when:
 
-- `https://cardpulse.com/` serves the public marketing website.
-- `https://app.cardpulse.com/` serves the existing protected product dashboard.
+- `https://Dovvy.com/` serves the public marketing website.
+- `https://app.Dovvy.com/` serves the existing protected product dashboard.
 - Marketing Sign In, Start Free, Choose Monthly, and Install App links reach the correct app-subdomain destinations.
 - All primary public pages are complete and responsive.
 - The 10-scan Free tier and C$13.99 monthly/100-scan paid tier are consistently defined across pricing, signup, checkout, product UI, metering, and legal terms.
 - Failed extractions, retries, research reruns, rollover, allowance exhaustion, cancellation, refunds, GST, and post-cancellation data handling match the approved policies.
 - Users can create an account, pay, and enter the product without manual intervention.
-- Supported browsers can invoke the direct PWA install prompt from `app.cardpulse.com`.
+- Supported browsers can invoke the direct PWA install prompt from `app.Dovvy.com`.
 - Other users receive accurate platform-specific installation instructions.
-- Installed CardPulse launches `app.cardpulse.com`, never the marketing homepage.
+- Installed Dovvy launches `app.Dovvy.com`, never the marketing homepage.
 - The site does not imply native-app-store distribution or offline product support.
 - Authentication, Google connections, and scanning work in both browser and standalone modes.
 - Public claims have been verified against the production implementation.

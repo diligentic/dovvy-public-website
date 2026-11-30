@@ -1,4 +1,4 @@
-# CardPulse public website
+# Dovvy public website
 
 Next.js App Router, TypeScript, Framer Motion, and Lucide. This repository is the marketing site only; the product and installable PWA remain at `app.dovvy.ca`.
 
@@ -21,7 +21,7 @@ With the production server running, use `npm run check:routes` and `npm run chec
 
 ## Included
 
-All eleven homepage sections from `CARDPULSE_PUBLIC_WEBSITE_PLAN.md`, plus How It Works, Pricing, Privacy & Security, About, Contact, Privacy, Terms, and Data Deletion routes. The product preview uses explicitly illustrative data, editable demo fields, and a four-stage workflow. No authentication, billing, or PWA service worker runs on this origin.
+All eleven homepage sections from `Dovvy_PUBLIC_WEBSITE_PLAN.md`, plus How It Works, Pricing, Privacy & Security, About, Contact, Privacy, Terms, and Data Deletion routes. The product preview uses explicitly illustrative data, editable demo fields, and a four-stage workflow. No authentication, billing, or PWA service worker runs on this origin.
 
 Signup links send `plan=free` or `plan=monthly` to the app origin. Approved, bounded UTM values are carried across navigation. The app must honor the tier intent and select its own trusted server-side price. No analytics provider is installed.
 
@@ -40,7 +40,7 @@ The brief does not include the dashboard screenshot; the visuals use the supplie
 - Verify product entitlements, pricing, Google scopes/processors, self-service cancellation, and all marketing claims against the existing app.
 - Configure and verify the contact delivery service, trusted proxy handling, shared rate limiting, privacy disclosures, and operational deletion process.
 - Legal pages are clearly marked drafts and set to `noindex`; replace their copy, remove the draft status and indexing exception, and add them to the sitemap once approved.
-- Configure production DNS/TLS and host this Next.js app on `cardpulse.com`; the Next configuration redirects `www.cardpulse.com` permanently to the canonical host. Keep product cookies, OAuth, APIs, manifest, and service worker on the app origin.
+- Configure production DNS/TLS and host this Next.js app on `Dovvy.com`; the Next configuration redirects `www.Dovvy.com` permanently to the canonical host. Keep product cookies, OAuth, APIs, manifest, and service worker on the app origin.
 - Typography uses Google Fonts with local system fallbacks. Self-host approved fonts if required by the final privacy policy.
 
 No hosting, payment, email, analytics, or product-account credentials are included. This implementation is a local, reviewable website; it does not deploy or modify the product app.
