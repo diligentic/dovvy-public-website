@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:3000';
-const routes = ['/', '/how-it-works', '/pricing', '/privacy-security', '/about', '/contact', '/privacy', '/terms', '/data-deletion'];
+const routes = ['/', '/how-it-works', '/pricing', '/your-data', '/about', '/contact', '/privacy', '/terms', '/data-deletion'];
 const titles = new Set();
 for (const route of routes) {
   const response = await fetch(`${origin}${route}`);

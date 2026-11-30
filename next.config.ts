@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
   async redirects() {
-    return [{ source: '/:path*', has: [{ type: 'host', value: 'www.dovvy.ca' }], destination: 'https://dovvy.ca/:path*', permanent: true }];
+    return [{ source: '/:path*', has: [{ type: 'host', value: 'www.dovvy.ca' }], destination: 'https://dovvy.ca/:path*', permanent: true }, { source: '/privacy-security', destination: '/your-data', permanent: true }];
   },
 };
 export default config;

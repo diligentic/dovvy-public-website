@@ -26,7 +26,7 @@ try {
   console.log('PASS demo keyboard navigation, editable fields, draft stage, FAQ, campaign attribution');
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/how-it-works', '/pricing', '/privacy-security', '/about', '/contact', '/privacy', '/terms', '/data-deletion']) {
+    for (const path of ['/', '/how-it-works', '/pricing', '/your-data', '/about', '/contact', '/privacy', '/terms', '/data-deletion']) {
       await page.goto(`${origin}${path}`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       const overflow = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, viewport: innerWidth }));
@@ -57,7 +57,7 @@ try {
   await page.getByLabel('Your message').fill('Checking the local unconfigured form behavior.');
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Send message' }).click();
-  await page.getByRole('status').filter({ hasText: 'Message not sent' }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Your message was not sent' }).waitFor();
   console.log('PASS mobile menu, Escape focus return, route navigation, and contact error state');
   assert.deepEqual(errors, [], 'Browser runtime errors');
   console.log('PASS no browser runtime errors');
