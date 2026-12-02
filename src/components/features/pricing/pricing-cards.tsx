@@ -1,72 +1,98 @@
 import { Check } from 'lucide-react';
 import { SignupLink } from '@/components/common/signup-link';
-export function PricingCards({ detailed = false }: { detailed?: boolean }) {
+type Feature = {
+  label: string;
+  free: boolean;
+  pro: boolean;
+};
+
+const features: Feature[] = [
+  {
+    label: 'Contact viewing, editing, and duplicate resolution',
+    free: true,
+    pro: true,
+  },
+  { label: 'Open or copy existing email drafts', free: true, pro: true },
+  { label: 'Single card camera and file scanning', free: true, pro: true },
+  { label: 'Save contacts to Google Sheets', free: true, pro: true },
+  {
+    label: 'Person research and company enrichment',
+    free: true,
+    pro: true,
+  },
+  { label: 'Server CSV and Excel export', free: true, pro: true },
+  { label: 'Bulk card scanning', free: false, pro: true },
+];
+
+const plans = [
+  {
+    name: 'Free Forever',
+    price: 'C$0',
+    cadence: 'forever',
+    description: 'A useful starting point. No credit card required.',
+    scans: '10 lifetime card scans',
+    drafts: '20 lifetime email draft creations',
+    recipients: 'Up to 50 broadcast recipients',
+    key: 'free' as const,
+  },
+  {
+    name: 'Pro Monthly',
+    price: 'C$14.99',
+    cadence: '/ month + GST',
+    description: 'More capacity and the tools to grow your outreach.',
+    scans: '100 card scans each billing month',
+    drafts: '200 email draft creations each billing month',
+    recipients: 'Up to 100 broadcast recipients',
+    key: 'pro' as const,
+  },
+];
+
+export function PricingCards() {
   return (
     <>
       <div className="pricing-cards">
-        <article className="price-card">
-          <span className="plan-label">A GOOD PLACE TO START</span>
-          <h3>Free</h3>
-          <p>For your first connections.</p>
-          <div className="price">
-            C$0<span> / get started</span>
-          </div>
-          <SignupLink className="button secondary">Start Free</SignupLink>
-          <ul>
-            <li>
-              <Check />
-              10 business-card scans (lifetime)
-            </li>
-            <li>
-              <Check />
-              20 email draft creations (lifetime)
-            </li>
-            <li>
-              <Check />
-              Use in your browser
-            </li>
-            <li>
-              <Check />
-              Installable app experience
-            </li>
-          </ul>
-        </article>
-        <article className="price-card paid">
-          <span className="popular">FOR REGULAR NETWORKERS</span>
-          <span className="plan-label">KEEP THE CONVERSATION GOING</span>
-          <h3>Dovvy Monthly</h3>
-          <p>A little more room to connect.</p>
-          <div className="price">
-            C$14.99<span> / month</span>
-          </div>
-          <SignupLink tier="monthly">Choose Monthly</SignupLink>
-          <ul>
-            {(detailed
-              ? [
-                  '100 business-card scans per billing month',
-                  '200 email draft creations per billing month',
-                  'Single & batch scanning (up to 10 images)',
-                  'Contact review & duplicate handling',
-                  'Automatic research & AI follow-up drafts',
-                  'Google Sheets sync',
-                  'CSV & Excel export',
-                  'Browser & installable PWA access',
-                ]
-              : [
-                  '100 business-card scans per billing month',
-                  '200 email draft creations per billing month',
-                  'Automatic research & AI follow-up drafts',
-                  'Google Sheets integration',
-                  'CSV & Excel export',
-                ]
-            ).map((item) => (
-              <li key={item}>
-                <Check />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </article>
+        {plans.map((plan) => (
+          <article
+            key={plan.key}
+            className={`price-card${plan.key === 'pro' ? ' paid' : ''}`}
+          >
+            {plan.key === 'pro' && (
+              <span className="popular">FOR REGULAR NETWORKERS</span>
+            )}
+            <span className="plan-label">
+              {plan.key === 'free'
+                ? 'A GOOD PLACE TO START'
+                : 'KEEP THE CONVERSATION GOING'}
+            </span>
+            <h3>{plan.name}</h3>
+            <p>{plan.description}</p>
+            <div className="price">
+              {plan.price}
+              <span> {plan.cadence}</span>
+            </div>
+            <SignupLink
+              tier={plan.key === 'free' ? 'free' : 'monthly'}
+              className={`button ${plan.key === 'free' ? 'secondary' : 'primary'}`}
+            >
+              {plan.key === 'free' ? 'Start Free' : 'Choose Monthly'}
+            </SignupLink>
+            <ul>
+              {[
+                plan.scans,
+                plan.drafts,
+                plan.recipients,
+                ...features
+                  .filter((feature) => feature[plan.key])
+                  .map((feature) => feature.label),
+              ].map((item) => (
+                <li key={item}>
+                  <Check />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
       <p className="pricing-fine">
         Billed monthly in Canadian dollars. C$14.99 excludes GST. No scan

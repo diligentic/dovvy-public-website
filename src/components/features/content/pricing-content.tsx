@@ -6,7 +6,7 @@ import { PRICE_FAQ } from '@/constants/content';
 export function PricingContent() {
   return (
     <>
-      <PricingCards detailed />
+      <PricingCards />
       <div className="pricing-details">
         <h2>What counts as a scan?</h2>
         <table className="scan-table">
