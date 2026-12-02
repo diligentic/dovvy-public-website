@@ -1,0 +1,10 @@
+export { HeroSection } from './hero-section';
+export { ToolsSection } from './tools-section';
+export { ProblemSection } from './problem-section';
+export { WorkflowSection } from './workflow-section';
+export { DemoSection } from './demo-section';
+export { BenefitsSection } from './benefits-section';
+export { AudienceSection } from './audience-section';
+export { PrivacySection } from './privacy-section';
+export { PricingSection } from './pricing-section';
+export { FaqSection } from './faq-section';

@@ -1,0 +1,9 @@
+export { HowItWorksContent } from './how-it-works-content';
+export { PricingContent } from './pricing-content';
+export { YourDataContent } from './your-data-content';
+export { AboutContent } from './about-content';
+export { ContactContent } from './contact-content';
+export { PrivacyContent } from './privacy-content';
+export { TermsContent } from './terms-content';
+export { DataDeletionContent } from './data-deletion-content';
+export { ContentPage } from './content-page';

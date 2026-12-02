@@ -19,6 +19,38 @@ npm start
 
 With the production server running, use `npm run check:routes` and `npm run check:browser`. Set `TEST_ORIGIN` to override `http://127.0.0.1:3000`. The browser check uses locally installed Chrome, tests all nine pages at 1440, 1024, 768, 390, and 320 pixels, and checks the demo, mobile navigation, FAQ, campaign attribution, contact error state, and runtime errors. Screenshots are saved in the ignored `.qa/` directory. These checks assume contact delivery is intentionally unconfigured, so they never send an external message.
 
+## Source architecture
+
+```text
+src/
+  app/
+    page.tsx            # Home page
+    about/ contact/ pricing/ how-it-works/
+    your-data/ privacy/ terms/ data-deletion/  # Each contains page.tsx
+    api/contact/        # Existing contact validation and webhook delivery
+    ...                 # Root layout, CSS, 404, and metadata routes
+  components/
+    common/             # Brand, navigation, footer, signup link, FAQ, CTA
+    ui/                 # Eyebrow and motion reveal primitives
+    features/
+      home/             # Homepage sections
+      content/          # Content for each named page
+      demo/             # Product preview and interactive demo stages
+      pricing/
+      install/
+      contact/
+      legal/
+  hooks/                # Signup attribution, mobile navigation, contact state
+  constants/            # Routes, navigation, page copy, FAQs, install instructions
+  services/             # Existing contact submission request
+```
+
+The `@/*` alias points to `src/*`. Component folders expose `index.ts` barrels; route files compose feature components. The root layout retains the shared shell so the 404 page keeps the same navigation and footer. The footer stays a Client Component to preserve its existing browser-rendered copyright year.
+
+This site has no authentication or roles, so it needs no protected/private groups or proxy. The two existing application requests remain in the contact service and server contact handler; there is no generic API client. Server-only webhook environment access stays in the handler. No unused store, utility, or shared-type folders are introduced.
+
+TypeScript strict mode and unused-local/parameter checks run during builds. Prettier settings are in `.prettierrc.json`. Run `npm run format` to format source, scripts, and project configuration, or `npm run format:check` to check formatting without changing files. Prettier is a development dependency. ESLint is not installed, and there is no `lint` script.
+
 ## Included
 
 All eleven homepage sections from `Dovvy_PUBLIC_WEBSITE_PLAN.md`, plus How It Works, Pricing, Privacy & Security, About, Contact, Privacy, Terms, and Data Deletion routes. The product preview uses explicitly illustrative data, editable demo fields, and a four-stage workflow. No authentication, billing, or PWA service worker runs on this origin.

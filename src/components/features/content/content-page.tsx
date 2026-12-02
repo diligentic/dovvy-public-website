@@ -1,0 +1,34 @@
+import type { ReactNode } from 'react';
+import { Eyebrow } from '@/components/ui';
+import { FinalCTA } from '@/components/common';
+import type { PageDetails } from '@/constants/pages';
+
+type ContentPageProps = {
+  page: PageDetails;
+  children: ReactNode;
+  containerClassName?: string;
+  showCTA?: boolean;
+};
+
+export function ContentPage({
+  page,
+  children,
+  containerClassName = 'narrow',
+  showCTA = true,
+}: ContentPageProps) {
+  return (
+    <main id="main">
+      <section className="page-hero">
+        <div className="container">
+          <Eyebrow>{page.eyebrow}</Eyebrow>
+          <h1>{page.heading}</h1>
+          <p>{page.description}</p>
+        </div>
+      </section>
+      <section className="page-content">
+        <div className={`container ${containerClassName}`}>{children}</div>
+      </section>
+      {showCTA && <FinalCTA />}
+    </main>
+  );
+}
