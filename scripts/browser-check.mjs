@@ -146,14 +146,62 @@ try {
     'false',
   );
   await page.goto(`${origin}/contact?topic=Privacy`);
-  await page.getByLabel('What’s on your mind?').selectOption('Privacy');
+  const topic = page.getByRole('combobox', { name: 'What’s on your mind?' });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await topic.filter({ hasText: 'Privacy' }).waitFor();
+    await topic.click();
+    assert.ok(await page.getByRole('listbox').isVisible());
+    assert.equal(
+      await page
+        .getByRole('option', { name: 'Privacy', exact: true })
+        .getAttribute('aria-selected'),
+      'true',
+    );
+    await page.screenshot({ path: `.qa/contact-dropdown-${width}.png` });
+    await topic.press('ArrowDown');
+    await topic.press('Enter');
+    assert.equal(await topic.innerText(), 'Partnership');
+    await topic.click();
+    await topic.press('End');
+    await topic.press('b');
+    await topic.press('Enter');
+    assert.equal(await topic.innerText(), 'Billing');
+    await topic.click();
+    await topic.press('Home');
+    await topic.press('Escape');
+    assert.equal(await topic.getAttribute('aria-expanded'), 'false');
+    assert.equal(await topic.innerText(), 'Billing');
+    await topic.click();
+    await page.locator('.site-header').click({ position: { x: 4, y: 4 } });
+    assert.equal(await topic.getAttribute('aria-expanded'), 'false');
+    await topic.click();
+    await page.getByRole('option', { name: 'Privacy', exact: true }).click();
+    assert.equal(await topic.innerText(), 'Privacy');
+    assert.equal(
+      await page.locator('input[name="topic"]').inputValue(),
+      'Privacy',
+    );
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth,
+    );
+    assert.equal(overflow, false, `Contact dropdown must fit at ${width}px`);
+  }
+  console.log(
+    'PASS contact dropdown selection, keyboard, typeahead, dismissal, and form value at desktop and mobile sizes',
+  );
   await page.getByLabel('Your name').fill('Demo Visitor');
   await page.getByLabel('Email address').fill('visitor@example.test');
   await page
     .getByLabel('Your message')
     .fill('Checking the local unconfigured form behavior.');
   await page.getByRole('checkbox').check();
+  const submission = page.waitForRequest(
+    (request) =>
+      request.url().endsWith('/api/contact') && request.method() === 'POST',
+  );
   await page.getByRole('button', { name: 'Send message' }).click();
+  assert.equal((await submission).postDataJSON().topic, 'Privacy');
   await page
     .getByRole('status')
     .filter({ hasText: 'Your message was not sent' })

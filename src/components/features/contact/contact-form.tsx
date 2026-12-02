@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useContactForm } from '@/hooks/use-contact-form';
 import { CONTACT_TOPICS } from '@/constants/contact';
 import { ArrowRight } from 'lucide-react';
+import { Select } from '@/components/ui';
 export function ContactForm() {
   const { status, pending, topic, setTopic, submit } = useContactForm();
   return (
@@ -32,18 +33,16 @@ export function ContactForm() {
           />
         </label>
       </div>
-      <label>
-        What’s on your mind?
-        <select
+      <div className="form-field">
+        <label htmlFor="contact-topic">What’s on your mind?</label>
+        <Select
+          id="contact-topic"
           name="topic"
           value={topic}
-          onChange={(e) => setTopic(e.target.value)}
-        >
-          {CONTACT_TOPICS.map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </select>
-      </label>
+          onChange={setTopic}
+          options={CONTACT_TOPICS}
+        />
+      </div>
       <label>
         Your message
         <textarea
