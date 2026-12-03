@@ -17,7 +17,7 @@ const features: Feature[] = [
   { label: 'Save contacts to Google Sheets', free: true, pro: true },
   {
     label: 'Person research and company enrichment',
-    free: true,
+    free: false,
     pro: true,
   },
   { label: 'Server CSV and Excel export', free: true, pro: true },
