@@ -2,7 +2,6 @@ import {
   HeroSection,
   ToolsSection,
   ProblemSection,
-  WorkflowSection,
   DemoSection,
   BenefitsSection,
   AudienceSection,
@@ -11,14 +10,17 @@ import {
   FaqSection,
 } from '@/components/features/home';
 import { InstallSection } from '@/components/features/install';
-import { FinalCTA } from '@/components/common';
+import { FinalCTA, JsonLd } from '@/components/common';
+import { HOME_FAQ } from '@/constants/faq';
+import { faqSchema, softwareSchema } from '@/lib/structured-data';
 export default function Home() {
   return (
     <main id="main">
+      <JsonLd data={softwareSchema} />
+      <JsonLd data={faqSchema(HOME_FAQ)} />
       <HeroSection />
       <ToolsSection />
       <ProblemSection />
-      <WorkflowSection />
       <DemoSection />
       <BenefitsSection />
       <AudienceSection />

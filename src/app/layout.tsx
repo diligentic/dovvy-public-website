@@ -1,15 +1,16 @@
 import { ROUTES, SITE_ORIGIN } from '@/constants/routes';
 import type { Metadata } from 'next';
-import { Header, Footer } from '@/components/common';
+import { Header, Footer, JsonLd } from '@/components/common';
+import { organizationSchema } from '@/lib/structured-data';
 import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: 'Dovvy — Turn connections into conversations',
+    default: 'Business Card Scanner & Follow-Up Drafts | Dovvy',
     template: '%s | Dovvy',
   },
   description:
-    'Scan business cards, review contact details, and create personal follow-up drafts with Dovvy. Built for your next conversation.',
+    'Scan business cards, review the details, and let AI draft your follow-up for you to edit and send. Save contacts, sync to Google Sheets, or export to CSV and Excel.',
   icons: {
     icon: [
       {
@@ -46,10 +47,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Dovvy',
-    title: 'A business card is just the beginning.',
+    title: 'Business Card Scanner & Follow-Up Drafts | Dovvy',
     description:
-      'Turn the cards you collect into follow-ups you’ll actually send.',
+      'Scan business cards, save contacts, and get follow-up drafts you review and send.',
+    locale: 'en_CA',
     images: [ROUTES.OPEN_GRAPH_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Business Card Scanner & Follow-Up Drafts | Dovvy',
+    description:
+      'Scan business cards, save contacts, and get follow-up drafts you review and send.',
+    images: [ROUTES.OPEN_GRAPH_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { 'max-snippet': -1, 'max-image-preview': 'large' },
   },
 };
 export default function RootLayout({
@@ -63,6 +77,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <JsonLd data={organizationSchema} />
         <Header />
         {children}
         <Footer />

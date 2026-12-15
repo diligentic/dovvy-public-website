@@ -20,6 +20,8 @@ npm run check:browser    # needs the server and local Chrome
 - `components/legal.tsx` privacy policy and terms
 - `components/contact-form.tsx` + `app/api/contact/route.ts` form → `CONTACT_WEBHOOK_URL` (`CONTACT_WEBHOOK_TOKEN` optional)
 - `app/globals.css` all styling
+- SEO / AI visibility: `src/lib/structured-data.ts` (JSON-LD: Organization, SoftwareApplication, FAQPage), `src/app/llms.txt/route.ts`, `src/app/robots.ts` (AI crawlers allowed). Prices and allowances are hardcoded in the first two; update them with the pricing copy.
+- Sitemap `lastmod` comes from git (`src/lib/last-modified.ts`): latest commit date of each page's source files (map in `src/app/sitemap.ts`), or now if they have uncommitted changes. Add new content files to that map. The build must run inside the git checkout, or dates are omitted.
 - `next.config.ts` redirects `www` → apex and `/privacy-security` → `/your-data`
 - `CARDPULSE_PUBLIC_WEBSITE_PLAN.md` original brief (old product name; price outdated: it is C$14.99, not C$13.99)
 
