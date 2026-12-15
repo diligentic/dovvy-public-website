@@ -2071,6 +2071,12 @@ h3 {
   line-height: 1.5;
 }
 
+.price-card li.includes-note {
+  color: var(--foreground);
+  font-weight: 650;
+  margin-top: 4px;
+}
+
 .price-card li svg {
   color: var(--primary);
   width: 14px;

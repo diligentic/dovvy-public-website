@@ -87,20 +87,27 @@ export function PricingCards({
               {[
                 plan.scans,
                 plan.drafts,
-                ...(summary
-                  ? []
-                  : [
-                      plan.recipients,
-                      ...features
-                        .filter((feature) => feature[plan.key])
-                        .map((feature) => feature.label),
-                    ]),
+                ...(summary ? [] : [plan.recipients]),
               ].map((item) => (
                 <li key={item}>
                   <Check />
                   {item}
                 </li>
               ))}
+              {!summary && plan.key === 'pro' && (
+                <li className="includes-note">Everything in Free, plus:</li>
+              )}
+              {!summary &&
+                features
+                  .filter((feature) =>
+                    plan.key === 'free' ? feature.free : !feature.free,
+                  )
+                  .map((feature) => (
+                    <li key={feature.label}>
+                      <Check />
+                      {feature.label}
+                    </li>
+                  ))}
             </ul>
           </article>
         ))}
