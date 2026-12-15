@@ -17,7 +17,7 @@ export function PricingSection() {
           <p>Start with a few cards. Make room for more conversations.</p>
         </Reveal>
         <Reveal>
-          <PricingCards />
+          <PricingCards variant="summary" />
         </Reveal>
         <Link href={ROUTES.PRICING} className="text-link">
           View Pricing & all the details

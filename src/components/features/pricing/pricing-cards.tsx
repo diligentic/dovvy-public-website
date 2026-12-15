@@ -1,5 +1,7 @@
 import { Check } from 'lucide-react';
+import Link from 'next/link';
 import { SignupLink } from '@/components/common/signup-link';
+import { ROUTES } from '@/constants/routes';
 type Feature = {
   label: string;
   free: boolean;
@@ -20,7 +22,7 @@ const features: Feature[] = [
     free: false,
     pro: true,
   },
-  { label: 'Server CSV and Excel export', free: true, pro: true },
+  { label: 'Export contacts to CSV or Excel', free: true, pro: true },
   { label: 'Bulk card scanning', free: false, pro: true },
 ];
 
@@ -32,22 +34,27 @@ const plans = [
     description: 'A useful starting point. No credit card required.',
     scans: '10 lifetime card scans',
     drafts: '20 lifetime email draft creations',
-    recipients: 'Up to 50 broadcast recipients',
+    recipients: 'Up to 50 recipients per broadcast draft',
     key: 'free' as const,
   },
   {
     name: 'Pro Monthly',
     price: 'C$14.99',
-    cadence: '/ month + GST',
+    cadence: '/ month',
     description: 'More capacity and the tools to grow your outreach.',
     scans: '100 card scans each billing month',
     drafts: '200 email draft creations each billing month',
-    recipients: 'Up to 100 broadcast recipients',
+    recipients: 'Up to 100 recipients per broadcast draft',
     key: 'pro' as const,
   },
 ];
 
-export function PricingCards() {
+export function PricingCards({
+  variant = 'full',
+}: {
+  variant?: 'full' | 'summary';
+}) {
+  const summary = variant === 'summary';
   return (
     <>
       <div className="pricing-cards">
@@ -65,7 +72,7 @@ export function PricingCards() {
                 : 'KEEP THE CONVERSATION GOING'}
             </span>
             <h3>{plan.name}</h3>
-            <p>{plan.description}</p>
+            {!summary && <p>{plan.description}</p>}
             <div className="price">
               {plan.price}
               <span> {plan.cadence}</span>
@@ -80,10 +87,14 @@ export function PricingCards() {
               {[
                 plan.scans,
                 plan.drafts,
-                plan.recipients,
-                ...features
-                  .filter((feature) => feature[plan.key])
-                  .map((feature) => feature.label),
+                ...(summary
+                  ? []
+                  : [
+                      plan.recipients,
+                      ...features
+                        .filter((feature) => feature[plan.key])
+                        .map((feature) => feature.label),
+                    ]),
               ].map((item) => (
                 <li key={item}>
                   <Check />
@@ -94,12 +105,23 @@ export function PricingCards() {
           </article>
         ))}
       </div>
-      <p className="pricing-fine">
-        Billed monthly in Canadian dollars. C$14.99 excludes GST. No scan
-        rollover.
-        <br />
-        Payments are non-refundable except where required by law.
-      </p>
+      {summary ? (
+        <p className="pricing-fine">
+          Both plans include Google Sheets sync and CSV or Excel export. Pro
+          adds batch scanning and person research.
+        </p>
+      ) : (
+        <p className="pricing-fine">
+          Pro is billed monthly in Canadian dollars, plus applicable taxes. Paid
+          allowances do not roll over.{' '}
+          <Link href={`${ROUTES.PRICING}#scan-allowance`}>
+            See what counts toward your scan allowance.
+          </Link>
+          <br />
+          Payments are non-refundable except as stated in our{' '}
+          <Link href={ROUTES.TERMS}>Terms of Service</Link> or required by law.
+        </p>
+      )}
     </>
   );
 }

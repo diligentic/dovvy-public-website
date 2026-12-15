@@ -1,7 +1,9 @@
 import { Reveal } from '@/components/ui/reveal';
 import { BrandImage } from './brand-image';
 import { SignupLink } from './signup-link';
-export function FinalCTA() {
+type FinalCTAProps = { heading?: string; text?: string; note?: string };
+
+export function FinalCTA({ heading, text, note }: FinalCTAProps) {
   return (
     <section className="final-cta">
       <div className="cta-orbit orbit-one" />
@@ -12,10 +14,16 @@ export function FinalCTA() {
             <BrandImage />
           </span>
           <h2>
-            Good conversations deserve
-            <br />a great next chapter.
+            {heading ?? (
+              <>
+                Good conversations deserve
+                <br />a great next chapter.
+              </>
+            )}
           </h2>
-          <p>Don’t let your next stack of business cards go cold.</p>
+          <p>
+            {text ?? 'Don’t let your next stack of business cards go cold.'}
+          </p>
           <div className="button-row">
             <SignupLink className="button white" />
             <SignupLink tier="monthly" className="button ghost-light">
@@ -23,7 +31,7 @@ export function FinalCTA() {
             </SignupLink>
           </div>
           <span className="cta-note">
-            Start with 10 card scans. Move forward from there.
+            {note ?? 'Start with 10 card scans. Move forward from there.'}
           </span>
         </Reveal>
       </div>

@@ -1,3 +1,6 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { ROUTES } from '@/constants/routes';
 import { Eyebrow, Reveal } from '@/components/ui';
 import { InteractiveDemo } from '@/components/features/demo';
 export function DemoSection() {
@@ -19,6 +22,10 @@ export function DemoSection() {
         </Reveal>
         <Reveal>
           <InteractiveDemo />
+          <Link href={ROUTES.HOW_IT_WORKS} className="text-link">
+            Explore the full workflow
+            <ArrowRight size={16} />
+          </Link>
         </Reveal>
       </div>
     </section>

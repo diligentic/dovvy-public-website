@@ -29,8 +29,8 @@ export function PrivacySection() {
             You’re still in control.
           </h2>
           <p className="section-copy">
-            AI should make the work lighter, while keeping the important
-            decisions yours.
+            AI helps draft the message. It never sends anything, and the
+            important decisions stay yours.
           </p>
           <ul className="check-list">
             <li>

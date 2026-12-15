@@ -20,11 +20,10 @@ export function HeroSection() {
             <ArrowRight size={13} />
           </span>
           <h1>
-            A business card is
+            Make every
             <br />
-            just the{' '}
             <span>
-              beginning.
+              follow-up count.
               <svg
                 viewBox="0 0 440 20"
                 preserveAspectRatio="none"
@@ -35,9 +34,9 @@ export function HeroSection() {
             </span>
           </h1>
           <p>
-            Turn the cards you collect into follow-ups you’ll actually send.
-            Scan, review, and create a personal draft—so a great conversation
-            doesn’t end at the handshake.
+            Dovvy is a business card scanner that turns cards into contact
+            records and follow-up drafts. AI helps write the first draft of each
+            follow-up; you review everything and send from your own email.
           </p>
           <div className="button-row">
             <SignupLink>Start Free</SignupLink>
@@ -48,9 +47,9 @@ export function HeroSection() {
           <div className="hero-commercial">
             <span>
               <Check size={14} />
-              Start with 10 card scans
+              Start with 10 lifetime scans
             </span>
-            <span>100 scans for C$14.99/month + GST</span>
+            <span>100 scans per month for C$14.99 + applicable taxes</span>
           </div>
         </Reveal>
         <Reveal className="hero-visual" delay={0.15}>

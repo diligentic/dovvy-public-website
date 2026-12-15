@@ -38,7 +38,9 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Dovvy. All rights reserved.</span>
-        <span>Prices in Canadian dollars (CAD). GST additional.</span>
+        <span>
+          Prices in Canadian dollars (CAD). Applicable taxes are extra.
+        </span>
         <span className="footer-location">
           Designed for real connections <span>↗</span>
         </span>

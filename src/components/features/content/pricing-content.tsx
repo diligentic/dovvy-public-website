@@ -8,7 +8,7 @@ export function PricingContent() {
     <>
       <PricingCards />
       <div className="pricing-details">
-        <h2>What counts as a scan?</h2>
+        <h2 id="scan-allowance">What counts toward my scan allowance?</h2>
         <table className="scan-table">
           <thead>
             <tr>
@@ -19,10 +19,10 @@ export function PricingContent() {
           <tbody>
             {[
               ['One business card, front and back', '1 scan'],
-              ['A batch of 10 cards', '10 scans'],
-              ['An initial failed extraction', '0 scans'],
-              ['Every retry attempt, even after a failed extraction', '1 scan'],
-              ['Every manual research rerun', '1 scan'],
+              ['Each successfully scanned card in a Pro batch', '1 scan'],
+              ['A failed scan attempt, including a failed retry', '0 scans'],
+              ['A successful rescan or retry', '1 scan'],
+              ['Person research or company enrichment with Pro', '0 scans'],
             ].map(([activity, cost]) => (
               <tr key={activity}>
                 <td>{activity}</td>
@@ -31,7 +31,18 @@ export function PricingContent() {
             ))}
           </tbody>
         </table>
-        <h2>A little more clarity.</h2>
+        <p>
+          Pro batches can contain up to 10 images: 10 single-sided cards or
+          five cards with front and back images.
+        </p>
+        <h2>How do broadcast drafts work?</h2>
+        <p>
+          A broadcast is one shared email draft for a group of selected contacts.
+          Free supports up to 50 recipients per broadcast; Pro supports up to
+          100. Each broadcast uses one draft creation from your allowance. You
+          review the draft and send it from your own email.
+        </p>
+        <h2>Pricing questions</h2>
         <FAQ items={PRICE_FAQ} />
         <div
           className="notice"

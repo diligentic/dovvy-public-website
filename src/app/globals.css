@@ -1198,6 +1198,12 @@ h3 {
   margin-top: 40px;
 }
 
+.demo-section .text-link {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
 .demo-heading {
   display: flex;
   justify-content: space-between;

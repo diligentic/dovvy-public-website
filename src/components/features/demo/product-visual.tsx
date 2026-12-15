@@ -18,7 +18,7 @@ export function ProductVisual() {
         <span className="preview-brand">
           <BrandImage />
         </span>
-        <span className="preview-label">PRODUCT WALKTHROUGH</span>
+        <span className="preview-label">Product Walkthrough</span>
       </div>
       <div className="workflow-preview-intro">
         <span className="preview-overline">FROM INTRODUCTION TO FOLLOW-UP</span>

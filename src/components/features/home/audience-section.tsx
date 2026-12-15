@@ -22,23 +22,20 @@ export function AudienceSection() {
           {[
             [
               BriefcaseBusiness,
-              'The independent thinker.',
               'Consultants & agency owners',
-              'From a promising introduction to a conversation about what you can build together.',
+              'Keep context for your next client conversation.',
             ],
             [
               Building2,
-              'The local connector.',
               'Realtors & mortgage brokers',
-              'Keep the details that help you turn a new introduction into a lasting relationship.',
+              'Remember the details behind a new referral or introduction.',
             ],
             [
               MapPin,
-              'The business builder.',
               'Local B2B service providers',
-              'Spend less time organizing the cards and more time continuing the conversation.',
+              'Organize contacts from local events and follow up on your terms.',
             ],
-          ].map(([Icon, title, label, text], i) => {
+          ].map(([Icon, title, text], i) => {
             const ItemIcon = Icon as typeof BriefcaseBusiness;
             return (
               <Reveal
@@ -50,7 +47,6 @@ export function AudienceSection() {
                   <span className="audience-orbit" />
                   <span className="audience-orbit second" />
                 </div>
-                <span className="small">{String(label)}</span>
                 <h3>{String(title)}</h3>
                 <p>{String(text)}</p>
               </Reveal>

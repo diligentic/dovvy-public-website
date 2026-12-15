@@ -6,10 +6,11 @@ export function DataDeletionContent() {
       <h2>Requesting account and data deletion</h2>
       <p>
         Email <a href="mailto:support@dovvy.ca">support@dovvy.ca</a> from your
-        account address and ask us to delete your account. We delete it within
-        30 days. Deleting your account also stops billing. Backup and log copies
-        are removed as they expire on a rolling schedule, and we may keep
-        limited billing and legal records for as long as the law requires.
+        account address and ask us to delete your account. We delete it from our
+        active database within 30 days and cancel any paid plan. Some information
+        may remain in backups and server logs. Application logs are deleted
+        after 30 days; other server logs currently have no automatic deletion
+        date. We may keep limited billing and legal records as required by law.
       </p>
       <h2>Cancellation is not deletion</h2>
       <p>

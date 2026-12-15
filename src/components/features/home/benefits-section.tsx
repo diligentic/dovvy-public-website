@@ -20,8 +20,8 @@ export function BenefitsSection() {
             <span className="purple">already started.</span>
           </h2>
           <p className="section-copy">
-            Getting the details is only the beginning. Dovvy helps you do
-            something meaningful with them.
+            Organize your contacts, keep useful context, and prepare your next
+            message in one place.
           </p>
           <div className="benefit-visual">
             <span className="benefit-mini-card">
@@ -45,7 +45,7 @@ export function BenefitsSection() {
             [
               Layers,
               'Give that stack a fresh start.',
-              'Process up to 10 cards in a batch, then review each connection.',
+              'With Pro, process up to 10 images in a batch, then review each card.',
             ],
             [
               ShieldCheck,

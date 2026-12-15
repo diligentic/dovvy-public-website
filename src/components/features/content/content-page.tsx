@@ -28,7 +28,7 @@ export function ContentPage({
       <section className="page-content">
         <div className={`container ${containerClassName}`}>{children}</div>
       </section>
-      {showCTA && <FinalCTA />}
+      {showCTA && <FinalCTA {...page.cta} />}
     </main>
   );
 }

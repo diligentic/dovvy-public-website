@@ -13,8 +13,8 @@ export function YourDataContent() {
           ],
           [
             Mail,
-            'AI helps with the next step.',
-            'Card information is processed to extract contact details. Relevant contact information and conversation context are used to prepare follow-up drafts. Review both the extracted details and the draft.',
+            'AI helps. You decide.',
+            'AI helps write your follow-up drafts and receives only what each task needs. Your Google account details and Google Sheets data are not sent to it, and we do not sell your data. You review the extracted details and every draft before anything is saved or sent. Our Privacy Policy lists exactly what is shared.',
           ],
           [
             FileSpreadsheet,

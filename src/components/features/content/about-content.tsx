@@ -27,6 +27,24 @@ export function AboutContent() {
         when to send. Dovvy helps you get started while keeping those decisions
         with you.
       </p>
+      <h2>Dovvy at a glance</h2>
+      <ul>
+        <li>
+          What it is: a business card scanner with follow-up email drafts.
+        </li>
+        <li>
+          Who it is for: independent professionals and owner-operated businesses
+          in Canada.
+        </li>
+        <li>
+          Plans: Free (10 lifetime scans) and Pro (C$14.99 per month plus
+          applicable taxes, 100 scans each month).
+        </li>
+        <li>
+          What it does not do: send email for you, access your Gmail inbox, or
+          keep your card photos after review.
+        </li>
+      </ul>
       <h2>Get in touch</h2>
       <p>
         Use the <Link href={ROUTES.CONTACT}>Contact page</Link> for product,

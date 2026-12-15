@@ -5,7 +5,7 @@ export const JOURNEY = [
   ],
   [
     'One card or a stack.',
-    'Scan a single card or process a batch of up to 10 card images. Every card has its own review step.',
+    'Scan one card at a time, or use Pro to process up to 10 images per batch: 10 single-sided cards or five cards with front and back images. Review each card before saving.',
   ],
   [
     'Check the important details.',
@@ -25,7 +25,7 @@ export const JOURNEY = [
   ],
   [
     'Start with a thoughtful draft.',
-    'Use the contact details and your conversation notes to create a personalized AI follow-up draft. Check the wording and the facts.',
+    'Use the contact details and your conversation notes to create a personalized draft. AI writes the first version; you check the facts and make it sound like you.',
   ],
   [
     'Send from your email.',
@@ -39,35 +39,15 @@ export const JOURNEY = [
 export const PRICE_FAQ = [
   [
     'What happens after I use 100 scans?',
-    'Additional scanning stops for the billing month. Contact support through the Contact page to discuss more scans; self-service scan add-ons are not offered.',
+    'Scanning stops until your next billing period. Self-service scan add-ons are not offered; contact support to discuss your needs.',
   ],
   [
     'Do unused scans roll over?',
     'No. Unused paid scans expire at the end of each billing month.',
   ],
   [
-    'Does scanning the back of a card count twice?',
-    'No. Front and back images belonging to one business card count as one scan.',
-  ],
-  [
     'How does the Free tier work?',
-    'Free includes 10 business-card scans and access in a browser or as an installed PWA. It is a Free tier, not a time-limited trial.',
-  ],
-  [
-    'Do the Free allowances reset?',
-    'No. Free includes 10 business-card scans and 20 email draft creations for the life of your account.',
-  ],
-  [
-    'Does a failed scan use my allowance?',
-    'An initial failed extraction does not consume a scan. Every retry attempt consumes one scan, including retries after an initial failure.',
-  ],
-  [
-    'Does rerunning research use my allowance?',
-    'Yes. Each manual research rerun consumes one scan.',
-  ],
-  [
-    'Can I purchase more scans?',
-    'There is no self-service add-on. Please contact support to discuss your requirements.',
+    'Free includes 10 scans and 20 email draft creations for the life of your account. These allowances do not reset. Use Dovvy in a browser or install it as a web app.',
   ],
   [
     'Can I cancel online?',
@@ -75,7 +55,7 @@ export const PRICE_FAQ = [
   ],
   [
     'Are taxes included? Is the price in CAD?',
-    'The paid plan is C$14.99 per month in Canadian dollars, excluding GST. Applicable GST is added at checkout.',
+    'Pro costs C$14.99 per month in Canadian dollars, plus applicable taxes shown at checkout.',
   ],
   [
     'Which payment methods are accepted?',
