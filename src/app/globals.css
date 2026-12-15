@@ -1779,6 +1779,7 @@ h3 {
   font-size: var(--font-body);
   color: var(--text-muted);
   margin-bottom: 13px;
+  line-height: 1.5;
 }
 
 .check-list svg {
@@ -1786,7 +1787,7 @@ h3 {
   height: 15px;
   flex: none;
   color: var(--primary);
-  margin-top: 3px;
+  margin-top: calc((1.5em - 15px) / 2);
 }
 
 .inline-policy {
@@ -2061,6 +2062,7 @@ h3 {
   font-size: var(--font-body);
   color: var(--text-muted);
   margin-bottom: 13px;
+  line-height: 1.5;
 }
 
 .price-card li svg {
@@ -2068,7 +2070,8 @@ h3 {
   width: 14px;
   height: 14px;
   flex: none;
-  margin-top: 2px;
+  /* centre the tick on the first line of text: (line-height - icon) / 2 */
+  margin-top: calc((1.5em - 14px) / 2);
 }
 
 .popular {
