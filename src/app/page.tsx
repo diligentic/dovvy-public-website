@@ -1,4 +1,4 @@
-import {
+﻿import {
   HeroSection,
   ToolsSection,
   ProblemSection,
@@ -15,7 +15,7 @@ import { HOME_FAQ } from '@/constants/faq';
 import { faqSchema, softwareSchema } from '@/lib/structured-data';
 export default function Home() {
   return (
-    <main id="main">
+    <main id="main" className="home-page">
       <JsonLd data={softwareSchema} />
       <JsonLd data={faqSchema(HOME_FAQ)} />
       <HeroSection />
@@ -32,3 +32,4 @@ export default function Home() {
     </main>
   );
 }
+

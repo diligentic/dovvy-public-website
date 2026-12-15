@@ -1,27 +1,25 @@
 import { ROUTES } from '@/constants/routes';
 import Link from 'next/link';
-import { ArrowRight, Check, ShieldCheck, Contact } from 'lucide-react';
+import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
 import { Eyebrow, Reveal } from '@/components/ui';
 export function PrivacySection() {
   return (
     <section className="section privacy-section">
       <div className="container privacy-grid">
         <Reveal className="privacy-art">
-          <div className="shield-ring">
-            <ShieldCheck size={78} strokeWidth={1.2} />
-          </div>
-          <span className="privacy-art-label">
-            <Check size={14} />
-            You’re always in the loop.
+          <span className="privacy-card-icon">
+            <ShieldCheck size={28} />
           </span>
-          <span className="privacy-small-card">
-            <Contact size={19} />
-            Your contacts.
-            <br />
-            Your control.
+          <span className="privacy-card-label">
+            YOUR CONNECTIONS, YOUR CHOICE
           </span>
+          <h3>A more thoughtful way to follow up.</h3>
+          <p>
+            From reviewing contact details to sending your message, you’re in
+            charge of every step.
+          </p>
         </Reveal>
-        <Reveal>
+        <Reveal className="privacy-content">
           <Eyebrow>INTELLIGENCE WITH INTENTION</Eyebrow>
           <h2>
             A helping hand.
@@ -50,13 +48,15 @@ export function PrivacySection() {
               Drafts open in your email. You decide when to send.
             </li>
           </ul>
-          <Link href={ROUTES.YOUR_DATA} className="text-link">
-            Our approach to privacy
-            <ArrowRight size={16} />
-          </Link>
-          <Link href={ROUTES.PRIVACY} className="inline-policy">
-            Read the Privacy Policy
-          </Link>
+          <div className="privacy-links">
+            <Link href={ROUTES.YOUR_DATA} className="text-link">
+              Our approach to privacy
+              <ArrowRight size={16} />
+            </Link>
+            <Link href={ROUTES.PRIVACY} className="inline-policy">
+              Read the Privacy Policy
+            </Link>
+          </div>
         </Reveal>
       </div>
     </section>

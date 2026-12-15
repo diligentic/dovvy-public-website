@@ -1,10 +1,4 @@
-import {
-  Mail,
-  Layers,
-  ShieldCheck,
-  FileSpreadsheet,
-  Contact,
-} from 'lucide-react';
+import { Mail, Layers, ShieldCheck, FileSpreadsheet } from 'lucide-react';
 import { Eyebrow, Reveal } from '@/components/ui';
 export function BenefitsSection() {
   return (
@@ -23,16 +17,14 @@ export function BenefitsSection() {
             Organize your contacts, keep useful context, and prepare your next
             message in one place.
           </p>
-          <div className="benefit-visual">
-            <span className="benefit-mini-card">
-              <Contact size={29} />
-              <span>A new contact</span>
+          <div className="benefit-note">
+            <span>
+              <ShieldCheck size={20} aria-hidden="true" />
             </span>
-            <span className="connecting-line" />
-            <span className="benefit-mini-card highlight">
-              <Mail size={29} />
-              <span>A real next step</span>
-            </span>
+            <p>
+              <strong>Made for meaningful follow-ups</strong>Review every detail
+              and send when you’re ready.
+            </p>
           </div>
         </Reveal>
         <div className="benefit-list">

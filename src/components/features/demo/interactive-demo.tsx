@@ -100,22 +100,6 @@ export function InteractiveDemo() {
             <DraftStage />
           )}
         </motion.div>
-        <div className="demo-panel-footer">
-          <span>
-            {step === 0
-              ? 'From a real-world introduction…'
-              : step === 3
-                ? '…to a thoughtful next conversation.'
-                : 'A little more clarity at every step.'}
-          </span>
-          <button
-            className="text-button"
-            onClick={() => setStep((step + 1) % 4)}
-          >
-            {step === 3 ? 'Start again' : 'Next step'}
-            <ArrowRight size={16} />
-          </button>
-        </div>
       </div>
     </div>
   );

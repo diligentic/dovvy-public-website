@@ -1,4 +1,4 @@
-import { Check, Contact } from 'lucide-react';
+﻿import { Check, Contact } from 'lucide-react';
 export function ContextStage() {
   return (
     <div className="context-record">
@@ -10,10 +10,13 @@ export function ContextStage() {
         <br />
         Context makes it personal.
       </h3>
-      <label>
-        Conversation notes
-        <textarea defaultValue="Met at the Toronto design meetup. This contact is opening a new studio and we talked about a brand strategy session." />
-      </label>
+      <div className="sample-note">
+        <span>Conversation notes</span>
+        <p>
+          Met at the Toronto design meetup. This contact is opening a new studio
+          and we talked about a brand strategy session.
+        </p>
+      </div>
       <div className="sync-note">
         <Check size={16} />
         <span>

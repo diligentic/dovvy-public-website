@@ -1,5 +1,8 @@
+'use client';
+
 import { HOME_FAQ } from '@/constants/faq';
 import type { ComponentPropsWithoutRef } from 'react';
+import { useId, useState } from 'react';
 type FAQProps = ComponentPropsWithoutRef<'div'> & {
   items?: string[][];
 };
@@ -8,19 +11,33 @@ export function FAQ({
   className = 'faq-list',
   ...rest
 }: FAQProps) {
+  const groupId = useId();
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   return (
     <div className={className} {...rest}>
       {items.map(([question, answer], index) => (
-        <details key={question}>
-          <summary>
+        <div className="faq-item" data-open={openIndex === index} key={question}>
+          <button
+            className="faq-trigger"
+            type="button"
+            aria-expanded={openIndex === index}
+            aria-controls={`${groupId}-${index}`}
+            onClick={() => setOpenIndex(openIndex === index ? null : index)}
+          >
             <span className="faq-number">
               {String(index + 1).padStart(2, '0')}
             </span>
-            {question}
-            <span className="faq-plus">+</span>
-          </summary>
-          <p>{answer}</p>
-        </details>
+            <span className="faq-question">{question}</span>
+            <span className="faq-plus" aria-hidden="true" />
+          </button>
+          <div
+            className="faq-answer"
+            id={`${groupId}-${index}`}
+            aria-hidden={openIndex !== index}
+          >
+            <div><p>{answer}</p></div>
+          </div>
+        </div>
       ))}
     </div>
   );

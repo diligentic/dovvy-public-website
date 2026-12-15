@@ -43,9 +43,7 @@ export function AudienceSection() {
                 key={String(title)}
               >
                 <div className="audience-illustration">
-                  <ItemIcon size={49} strokeWidth={1.1} />
-                  <span className="audience-orbit" />
-                  <span className="audience-orbit second" />
+                  <ItemIcon size={25} strokeWidth={1.6} />
                 </div>
                 <h3>{String(title)}</h3>
                 <p>{String(text)}</p>
