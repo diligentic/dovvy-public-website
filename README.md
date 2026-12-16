@@ -61,7 +61,7 @@ Install App links open the product homepage directly. The existing product uses 
 
 ## Contact delivery
 
-Copy `.env.example` to `.env.local` and configure an approved HTTPS `CONTACT_WEBHOOK_URL`, optionally protected by `CONTACT_WEBHOOK_TOKEN`. The server sends JSON containing `name`, `email`, `topic`, `message`, and `privacyAcknowledged`. Secrets are server-only. A missing or failed delivery service produces an explicit error, never a simulated success. The form uses server validation, an origin check, a honeypot, bounded payloads, and a five-request / 15-minute per-process limiter. Deploy with trusted proxy IP handling and a shared edge/durable rate limiter for multiple instances. The in-memory limiter is not a distributed production spam service.
+Copy `.env.example` to `.env.local` and set `BREVO_API_KEY` and `BREVO_SENDER_EMAIL` (a Brevo-verified sender; `BREVO_SENDER_NAME` optional). Each valid enquiry is emailed to support@dovvy.ca via the Brevo API with the submitter as reply-to. Secrets are server-only. A missing or failed delivery service produces an explicit error, never a simulated success. The form uses server validation, an origin check, a honeypot, bounded payloads, and a five-request / 15-minute per-process limiter. Deploy with trusted proxy IP handling and a shared edge/durable rate limiter for multiple instances. The in-memory limiter is not a distributed production spam service.
 
 ## Launch dependencies
 

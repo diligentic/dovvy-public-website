@@ -18,7 +18,7 @@ npm run check:browser    # needs the server and local Chrome
 - `app/[slug]/page.tsx` all other pages: `how-it-works`, `pricing`, `your-data`, `about`, `contact`, `privacy`, `terms`, `data-deletion`. A new page is an entry in `pages` there (also check `app/sitemap.ts`).
 - `components/site.tsx` header, footer, `SignupLink`, demo, pricing cards, FAQ
 - `components/legal.tsx` privacy policy and terms
-- `components/contact-form.tsx` + `app/api/contact/route.ts` form → `CONTACT_WEBHOOK_URL` (`CONTACT_WEBHOOK_TOKEN` optional)
+- `components/contact-form.tsx` + `app/api/contact/route.ts` form → Brevo email to support@dovvy.ca (`BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, optional `BREVO_SENDER_NAME`)
 - `app/globals.css` all styling
 - SEO / AI visibility: `src/lib/structured-data.ts` (JSON-LD: Organization, SoftwareApplication, FAQPage), `src/app/llms.txt/route.ts`, `src/app/robots.ts` (AI crawlers allowed). Prices and allowances are hardcoded in the first two; update them with the pricing copy.
 - Sitemap `lastmod` comes from git (`src/lib/last-modified.ts`): latest commit date of each page's source files (map in `src/app/sitemap.ts`), or now if they have uncommitted changes. Add new content files to that map. The build must run inside the git checkout, or dates are omitted.

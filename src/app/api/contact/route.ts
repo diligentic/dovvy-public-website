@@ -108,8 +108,9 @@ export async function POST(request: Request) {
     count: (recent?.count || 0) + 1,
     until: recent?.until || now + 900000,
   });
-  const webhook = process.env.CONTACT_WEBHOOK_URL;
-  if (!webhook)
+  const apiKey = process.env.BREVO_API_KEY;
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+  if (!apiKey || !senderEmail)
     return NextResponse.json(
       {
         message: 'Your message was not sent. Please email support@dovvy.ca.',
@@ -119,24 +120,32 @@ export async function POST(request: Request) {
       },
     );
   try {
-    const destination = new URL(webhook);
-    if (destination.protocol !== 'https:') throw new Error('HTTPS required');
-    const result = await fetch(destination, {
+    const name = data.name.trim();
+    const email = data.email.trim();
+    const message = data.message.trim();
+    const esc = (v: string) =>
+      v
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    const result = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        ...(process.env.CONTACT_WEBHOOK_TOKEN
-          ? {
-              Authorization: `Bearer ${process.env.CONTACT_WEBHOOK_TOKEN}`,
-            }
-          : {}),
+        accept: 'application/json',
+        'api-key': apiKey,
+        'content-type': 'application/json',
       },
       body: JSON.stringify({
-        name: data.name.trim(),
-        email: data.email.trim(),
-        topic: data.topic,
-        message: data.message.trim(),
-        privacyAcknowledged: true,
+        sender: {
+          name: process.env.BREVO_SENDER_NAME || 'Dovvy',
+          email: senderEmail,
+        },
+        to: [{ email: 'support@dovvy.ca' }],
+        replyTo: { email, name },
+        subject: `[Dovvy contact] ${data.topic} - ${name}`.replace(/[\r\n]+/g, ' '),
+        textContent: `Name: ${name}\nEmail: ${email}\nTopic: ${data.topic}\nPrivacy acknowledged: yes\n\nMessage:\n${message}`,
+        htmlContent: `<p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Topic:</b> ${esc(String(data.topic))}<br><b>Privacy acknowledged:</b> yes</p><p><b>Message:</b></p><p>${esc(message).replace(/\n/g, '<br>')}</p>`,
       }),
       signal: AbortSignal.timeout(10000),
     });
