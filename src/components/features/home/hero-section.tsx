@@ -19,8 +19,9 @@ export function HeroSection() {
           </h1>
           <p>
             Dovvy is a business card scanner that turns cards into contact
-            records and follow-up drafts. AI helps write the first draft of each
-            follow-up; you review everything and send from your own email.
+            records and follow-up drafts. With Pro, AI contact enrichment adds
+            person and company details, and AI helps write the first draft of
+            each follow-up. You review everything and send from your own email.
           </p>
           <div className="button-row">
             <SignupLink>Start Free</SignupLink>

@@ -1,4 +1,10 @@
-import { Mail, Layers, ShieldCheck, FileSpreadsheet } from 'lucide-react';
+import {
+  Mail,
+  Layers,
+  ShieldCheck,
+  FileSpreadsheet,
+  Sparkles,
+} from 'lucide-react';
 import { Eyebrow, Reveal } from '@/components/ui';
 export function BenefitsSection() {
   return (
@@ -38,6 +44,11 @@ export function BenefitsSection() {
               Layers,
               'Give that stack a fresh start.',
               'With Pro, process up to 10 images in a batch, then review each card.',
+            ],
+            [
+              Sparkles,
+              'Know who you’re talking to.',
+              'With Pro, AI contact enrichment adds person and company details to a contact, so your follow-up has real context. Check them before you rely on them.',
             ],
             [
               ShieldCheck,

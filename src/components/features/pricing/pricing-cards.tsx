@@ -115,7 +115,7 @@ export function PricingCards({
       {summary ? (
         <p className="pricing-fine">
           Both plans include Google Sheets sync and CSV or Excel export. Pro
-          adds batch scanning and person research.
+          adds batch scanning and AI contact enrichment.
         </p>
       ) : (
         <p className="pricing-fine">

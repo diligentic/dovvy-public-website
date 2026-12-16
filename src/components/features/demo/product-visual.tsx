@@ -1,4 +1,10 @@
-﻿import { ArrowRight, ScanLine, MessageSquareText, Mail } from 'lucide-react';
+﻿import {
+  ArrowRight,
+  ScanLine,
+  MessageSquareText,
+  Mail,
+  Sparkles,
+} from 'lucide-react';
 
 const steps = [
   {
@@ -10,6 +16,11 @@ const steps = [
     icon: MessageSquareText,
     title: 'Add a little context',
     detail: 'Remember what you talked about.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Enrich with AI',
+    detail: 'With Pro, AI finds person and company details for you.',
   },
   {
     icon: Mail,
@@ -24,7 +35,7 @@ export function ProductVisual() {
       <div className="hero-preview-heading">
         <span className="hero-preview-eyebrow">A SIMPLER WAY TO FOLLOW UP</span>
         <h2>From hello to follow-up.</h2>
-        <p>Keep the connection going in three simple steps.</p>
+        <p>Keep the connection going in four simple steps.</p>
       </div>
       <div className="hero-preview-steps">
         {steps.map(({ icon: Icon, title, detail }, index) => (
