@@ -10,27 +10,40 @@ export function BenefitsSection() {
   return (
     <section className="section benefits-section">
       <div className="container benefits-grid">
-        <Reveal>
-          <Eyebrow>BUILT FOR THE FOLLOW-THROUGH</Eyebrow>
-          <h2>
-            More than a scanner.
-            <br />
-            Your next step,
-            <br />
-            <span className="purple">already started.</span>
-          </h2>
-          <p className="section-copy">
-            Organize your contacts, keep useful context, and prepare your next
-            message in one place.
-          </p>
-          <div className="benefit-note">
-            <span>
-              <ShieldCheck size={20} aria-hidden="true" />
-            </span>
-            <p>
-              <strong>Made for meaningful follow-ups</strong>Review every detail
-              and send when you’re ready.
+        <Reveal className="benefits-intro">
+          <div>
+            <Eyebrow>BUILT FOR THE FOLLOW-THROUGH</Eyebrow>
+            <h2>
+              More than a scanner.
+              <br />
+              Your next step,
+              <br />
+              <span className="purple">already started.</span>
+            </h2>
+            <p className="section-copy">
+              Organize your contacts, keep useful context, and prepare your next
+              message in one place.
             </p>
+            <div className="benefit-note">
+              <span>
+                <ShieldCheck size={20} aria-hidden="true" />
+              </span>
+              <p>
+                <strong>Made for meaningful follow-ups</strong>Review every
+                detail and send when you’re ready.
+              </p>
+            </div>
+          </div>
+          <div className="benefit-example">
+            <h3>Pick up where you left off</h3>
+            <p>
+              Save a note about the checklist you promised to share at a
+              conference, then use it to start your follow-up.
+            </p>
+            <blockquote>
+              Great meeting you at the conference. Here’s the onboarding
+              checklist we talked about.
+            </blockquote>
           </div>
         </Reveal>
         <div className="benefit-list">

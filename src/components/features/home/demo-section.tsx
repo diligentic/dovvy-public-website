@@ -5,19 +5,18 @@ import { Eyebrow, Reveal } from '@/components/ui';
 import { InteractiveDemo } from '@/components/features/demo';
 export function DemoSection() {
   return (
-    <section className="section demo-section" id="demo">
+    <section
+      className="section demo-section"
+      id="demo"
+      aria-labelledby="demo-title"
+    >
       <div className="container">
-        <Reveal className="section-heading demo-heading">
-          <div>
-            <Eyebrow>LESS EXPLAINING. MORE SHOWING.</Eyebrow>
-            <h2>
-              One card.
-              <br />A world of possibility.
-            </h2>
-          </div>
+        <Reveal className="section-heading centered demo-heading">
+          <Eyebrow>LESS EXPLAINING. MORE SHOWING.</Eyebrow>
+          <h2 id="demo-title">One card. A world of possibility.</h2>
           <p>
-            See how a sample business card becomes
-            <br />a contact, a little context, and a thoughtful draft.
+            See how a sample business card becomes a contact, a little context,
+            and a thoughtful draft.
           </p>
         </Reveal>
         <Reveal>
