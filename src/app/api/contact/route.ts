@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server';
-import { CONTACT_TOPICS } from '@/constants/contact';
+import {
+  CONTACT_EMAIL_PATTERN,
+  CONTACT_MESSAGE_MAX_LENGTH,
+  CONTACT_TOPICS,
+} from '@/constants/contact';
 const requests = new Map<
   string,
   {
@@ -87,12 +91,11 @@ export async function POST(request: Request) {
     data.name.length > 100 ||
     typeof data.email !== 'string' ||
     data.email.length > 254 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ||
+    !CONTACT_EMAIL_PATTERN.test(data.email) ||
     typeof data.topic !== 'string' ||
     !CONTACT_TOPICS.includes(data.topic) ||
     typeof data.message !== 'string' ||
     data.message.trim().length < 10 ||
-    data.message.length > 5000 ||
     data.consent !== 'on'
   )
     return NextResponse.json(
@@ -103,6 +106,13 @@ export async function POST(request: Request) {
       {
         status: 400,
       },
+    );
+  if (data.message.length > CONTACT_MESSAGE_MAX_LENGTH)
+    return NextResponse.json(
+      {
+        message: `Your message must be ${CONTACT_MESSAGE_MAX_LENGTH} characters or fewer.`,
+      },
+      { status: 400 },
     );
   requests.set(ip, {
     count: (recent?.count || 0) + 1,
@@ -143,7 +153,10 @@ export async function POST(request: Request) {
         },
         to: [{ email: 'support@dovvy.ca' }],
         replyTo: { email, name },
-        subject: `[Dovvy contact] ${data.topic} - ${name}`.replace(/[\r\n]+/g, ' '),
+        subject: `[Dovvy contact] ${data.topic} - ${name}`.replace(
+          /[\r\n]+/g,
+          ' ',
+        ),
         textContent: `Name: ${name}\nEmail: ${email}\nTopic: ${data.topic}\nPrivacy acknowledged: yes\n\nMessage:\n${message}`,
         htmlContent: `<p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Topic:</b> ${esc(String(data.topic))}<br><b>Privacy acknowledged:</b> yes</p><p><b>Message:</b></p><p>${esc(message).replace(/\n/g, '<br>')}</p>`,
       }),

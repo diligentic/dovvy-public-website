@@ -196,6 +196,14 @@ try {
     .getByLabel('Your message')
     .fill('Checking the local unconfigured form behavior.');
   await page.getByRole('checkbox').check();
+  await page.route('**/api/contact', (route) =>
+    route.fulfill({
+      status: 503,
+      json: {
+        message: 'Your message was not sent. Please email support@dovvy.ca.',
+      },
+    }),
+  );
   const submission = page.waitForRequest(
     (request) =>
       request.url().endsWith('/api/contact') && request.method() === 'POST',
@@ -203,7 +211,7 @@ try {
   await page.getByRole('button', { name: 'Send message' }).click();
   assert.equal((await submission).postDataJSON().topic, 'Privacy');
   await page
-    .getByRole('status')
+    .getByRole('alert')
     .filter({ hasText: 'Your message was not sent' })
     .waitFor();
   console.log(
