@@ -33,7 +33,7 @@ export function PrivacySection() {
           <ul className="check-list">
             <li>
               <Check />
-              Card photos aren’t retained after browser review.
+              Card photos aren’t retained after scanning.
             </li>
             <li>
               <Check />
