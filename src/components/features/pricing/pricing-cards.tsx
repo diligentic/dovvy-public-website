@@ -6,6 +6,7 @@ type Feature = {
   label: string;
   free: boolean;
   pro: boolean;
+  planLabels?: Partial<Record<'free' | 'pro', string>>;
 };
 
 const features: Feature[] = [
@@ -14,21 +15,30 @@ const features: Feature[] = [
     free: true,
     pro: true,
   },
-  { label: 'Open or copy existing email drafts', free: true, pro: true },
+  { label: 'Open drafts in your mail app or copy them', free: true, pro: true },
   { label: 'Single card camera and file scanning', free: true, pro: true },
   { label: 'Save contacts to Google Sheets', free: true, pro: true },
+  {
+    label: 'Save contacts to HubSpot',
+    free: true,
+    pro: true,
+    planLabels: {
+      free: 'Save up to 10 contacts to HubSpot',
+      pro: 'Save unlimited contacts to HubSpot',
+    },
+  },
+  { label: 'Export contacts to CSV or Excel', free: true, pro: true },
   {
     label: 'Person research and company enrichment',
     free: false,
     pro: true,
   },
-  { label: 'Export contacts to CSV or Excel', free: true, pro: true },
   { label: 'Bulk card scanning', free: false, pro: true },
 ];
 
 const plans = [
   {
-    name: 'Free Forever',
+    name: 'Free forever',
     price: 'C$0',
     cadence: 'forever',
     description: 'A useful starting point. No credit card required.',
@@ -38,9 +48,9 @@ const plans = [
     key: 'free' as const,
   },
   {
-    name: 'Pro Monthly',
+    name: 'Pro monthly',
     price: 'C$14.99',
-    cadence: '/ month',
+    cadence: '/ month + GST',
     description: 'More capacity and the tools to grow your outreach.',
     scans: '100 card scans each billing month',
     drafts: '200 email draft creations each billing month',
@@ -100,12 +110,15 @@ export function PricingCards({
               {!summary &&
                 features
                   .filter((feature) =>
-                    plan.key === 'free' ? feature.free : !feature.free,
+                    plan.key === 'free'
+                      ? feature.free
+                      : feature.pro &&
+                        (!feature.free || Boolean(feature.planLabels?.pro)),
                   )
                   .map((feature) => (
                     <li key={feature.label}>
                       <Check />
-                      {feature.label}
+                      {feature.planLabels?.[plan.key] ?? feature.label}
                     </li>
                   ))}
             </ul>
