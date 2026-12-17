@@ -19,13 +19,13 @@ export function DemoSection() {
             and a thoughtful draft.
           </p>
         </Reveal>
-        <Reveal>
+        <div>
           <InteractiveDemo />
           <Link href={ROUTES.HOW_IT_WORKS} className="text-link">
             Explore the full workflow
             <ArrowRight size={16} />
           </Link>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

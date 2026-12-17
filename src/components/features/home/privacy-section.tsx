@@ -6,7 +6,7 @@ export function PrivacySection() {
   return (
     <section className="section privacy-section">
       <div className="container privacy-grid">
-        <Reveal className="privacy-art">
+        <div className="privacy-art">
           <span className="privacy-card-icon">
             <ShieldCheck size={28} />
           </span>
@@ -18,18 +18,20 @@ export function PrivacySection() {
             From reviewing contact details to sending your message, you’re in
             charge of every step.
           </p>
-        </Reveal>
-        <Reveal className="privacy-content">
-          <Eyebrow>INTELLIGENCE WITH INTENTION</Eyebrow>
-          <h2>
-            A helping hand.
-            <br />
-            You’re still in control.
-          </h2>
-          <p className="section-copy">
-            AI helps draft the message. It never sends anything, and the
-            important decisions stay yours.
-          </p>
+        </div>
+        <div className="privacy-content">
+          <Reveal>
+            <Eyebrow>INTELLIGENCE WITH INTENTION</Eyebrow>
+            <h2>
+              A helping hand.
+              <br />
+              You’re still in control.
+            </h2>
+            <p className="section-copy">
+              AI helps draft the message. It never sends anything, and the
+              important decisions stay yours.
+            </p>
+          </Reveal>
           <ul className="check-list">
             <li>
               <Check />
@@ -57,7 +59,7 @@ export function PrivacySection() {
               Read the Privacy Policy
             </Link>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

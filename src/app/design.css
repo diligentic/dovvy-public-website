@@ -254,7 +254,7 @@ body {
   color: var(--primary-strong);
 }
 
-.hero-copy > p {
+.hero-copy p {
   max-width: 51ch;
   margin: 0 0 27px;
   color: var(--text-muted);
@@ -1112,7 +1112,7 @@ body {
     line-height: 1.04;
   }
 
-  .hero-copy > p {
+  .hero-copy p {
     margin-bottom: 21px;
   }
 

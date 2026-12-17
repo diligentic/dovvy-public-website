@@ -8,7 +8,7 @@ export function InstallSection() {
   return (
     <section className="install-section section">
       <div className="container install-grid">
-        <Reveal className="install-art">
+        <div className="install-art">
           <div className="device-halo" />
           <div className="phone">
             <div className="phone-speaker" />
@@ -39,18 +39,20 @@ export function InstallSection() {
               One tap. You’re here.<small>Your browser. Your device.</small>
             </div>
           </div>
-        </Reveal>
-        <Reveal>
-          <Eyebrow>GO WHERE CONNECTIONS HAPPEN</Eyebrow>
-          <h2>
-            Your next connection
-            <br />
-            isn’t at your desk.
-          </h2>
-          <p className="section-copy">
-            Keep Dovvy one tap away. Install it from your browser for an
-            app-like window and a home-screen or desktop icon.
-          </p>
+        </div>
+        <div>
+          <Reveal>
+            <Eyebrow>GO WHERE CONNECTIONS HAPPEN</Eyebrow>
+            <h2>
+              Your next connection
+              <br />
+              isn’t at your desk.
+            </h2>
+            <p className="section-copy">
+              Keep Dovvy one tap away. Install it from your browser for an
+              app-like window and a home-screen or desktop icon.
+            </p>
+          </Reveal>
           <div className="device-options">
             <span>
               <Monitor size={18} />
@@ -70,7 +72,7 @@ export function InstallSection() {
             Internet connection required. Dovvy is not currently distributed
             through the Apple App Store or Google Play Store.
           </p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

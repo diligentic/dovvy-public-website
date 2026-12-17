@@ -10,20 +10,22 @@ export function BenefitsSection() {
   return (
     <section className="section benefits-section">
       <div className="container benefits-grid">
-        <Reveal className="benefits-intro">
+        <div className="benefits-intro">
           <div>
-            <Eyebrow>BUILT FOR THE FOLLOW-THROUGH</Eyebrow>
-            <h2>
-              More than a scanner.
-              <br />
-              Your next step,
-              <br />
-              <span className="purple">already started.</span>
-            </h2>
-            <p className="section-copy">
-              Organize your contacts, keep useful context, and prepare your next
-              message in one place.
-            </p>
+            <Reveal>
+              <Eyebrow>BUILT FOR THE FOLLOW-THROUGH</Eyebrow>
+              <h2>
+                More than a scanner.
+                <br />
+                Your next step,
+                <br />
+                <span className="purple">already started.</span>
+              </h2>
+              <p className="section-copy">
+                Organize your contacts, keep useful context, and prepare your
+                next message in one place.
+              </p>
+            </Reveal>
             <div className="benefit-note">
               <span>
                 <ShieldCheck size={20} aria-hidden="true" />
@@ -45,7 +47,7 @@ export function BenefitsSection() {
               checklist we talked about.
             </blockquote>
           </div>
-        </Reveal>
+        </div>
         <div className="benefit-list">
           {[
             [
@@ -76,13 +78,13 @@ export function BenefitsSection() {
           ].map(([Icon, title, text]) => {
             const ItemIcon = Icon as typeof Mail;
             return (
-              <Reveal key={String(title)} className="benefit-item">
+              <div key={String(title)} className="benefit-item">
                 <ItemIcon size={22} />
                 <div>
                   <h3>{String(title)}</h3>
                   <p>{String(text)}</p>
                 </div>
-              </Reveal>
+              </div>
             );
           })}
         </div>

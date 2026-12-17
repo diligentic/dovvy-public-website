@@ -1,9 +1,8 @@
 import { Mail, FileSpreadsheet, Download } from 'lucide-react';
-import { Reveal } from '@/components/ui/reveal';
 export function ToolsSection() {
   return (
     <section className="tools-strip">
-      <Reveal className="container">
+      <div className="container">
         <span>
           New connections.
           <br />
@@ -25,7 +24,7 @@ export function ToolsSection() {
           <MonitorIcon />
           Browser & PWA
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

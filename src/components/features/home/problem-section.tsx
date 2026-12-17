@@ -17,7 +17,7 @@ export function ProblemSection() {
             <span className="muted-heading">Then… life happens.</span>
           </h2>
         </Reveal>
-        <Reveal className="problem-story">
+        <div className="problem-story">
           <p className="section-copy">
             You meant to follow up. But the card stayed in your pocket, the
             details got fuzzy, and “tomorrow” became next month.
@@ -33,7 +33,7 @@ export function ProblemSection() {
             </span>
             Let’s give your next connection a better next step.
           </p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

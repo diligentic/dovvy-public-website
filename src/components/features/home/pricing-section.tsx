@@ -16,15 +16,15 @@ export function PricingSection() {
           </h2>
           <p>Start with a few cards. Make room for more conversations.</p>
         </Reveal>
-        <Reveal>
+        <div>
           <PricingCards variant="summary" />
-        </Reveal>
-        <Reveal>
+        </div>
+        <div>
           <Link href={ROUTES.PRICING} className="text-link">
             View Pricing & all the details
             <ArrowRight size={16} />
           </Link>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

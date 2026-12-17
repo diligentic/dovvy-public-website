@@ -26,9 +26,7 @@ export function ContentPage({
         </Reveal>
       </section>
       <section className="page-content">
-        <Reveal className={`container ${containerClassName}`}>
-          {children}
-        </Reveal>
+        <div className={`container ${containerClassName}`}>{children}</div>
       </section>
       {showCTA && <FinalCTA {...page.cta} />}
     </main>

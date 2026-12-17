@@ -7,22 +7,24 @@ export function FaqSection() {
   return (
     <section className="section faq-section">
       <div className="container faq-grid">
-        <Reveal>
-          <Eyebrow>A LITTLE MORE CLARITY</Eyebrow>
-          <h2>
-            Good questions.
-            <br />
-            Straight answers.
-          </h2>
-          <p>Still have something on your mind?</p>
+        <div>
+          <Reveal>
+            <Eyebrow>A LITTLE MORE CLARITY</Eyebrow>
+            <h2>
+              Good questions.
+              <br />
+              Straight answers.
+            </h2>
+            <p>Still have something on your mind?</p>
+          </Reveal>
           <Link href={ROUTES.CONTACT} className="text-link">
             Let’s talk
             <ArrowRight size={16} />
           </Link>
-        </Reveal>
-        <Reveal>
+        </div>
+        <div>
           <FAQ />
-        </Reveal>
+        </div>
       </div>
     </section>
   );

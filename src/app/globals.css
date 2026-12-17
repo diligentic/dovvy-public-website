@@ -2148,7 +2148,7 @@ h3 {
   gap: 100px;
 }
 
-.faq-grid>div:first-child>p:not(.eyebrow) {
+.faq-grid>div:first-child p:not(.eyebrow) {
   font-size: var(--font-body);
   margin: 22px 0 0;
 }

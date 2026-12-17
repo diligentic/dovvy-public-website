@@ -38,7 +38,7 @@ export function AudienceSection() {
           ].map(([Icon, title, text], i) => {
             const ItemIcon = Icon as typeof BriefcaseBusiness;
             return (
-              <Reveal
+              <div
                 className={`audience-item audience-${i}`}
                 key={String(title)}
               >
@@ -47,16 +47,16 @@ export function AudienceSection() {
                 </div>
                 <h3>{String(title)}</h3>
                 <p>{String(text)}</p>
-              </Reveal>
+              </div>
             );
           })}
         </div>
-        <Reveal>
+        <div>
           <p className="audience-note">
             Starting with professionals and small businesses in Canada. Built
             around one shared workflow.
           </p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
