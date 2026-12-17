@@ -19,10 +19,12 @@ export function PricingSection() {
         <Reveal>
           <PricingCards variant="summary" />
         </Reveal>
-        <Link href={ROUTES.PRICING} className="text-link">
-          View Pricing & all the details
-          <ArrowRight size={16} />
-        </Link>
+        <Reveal>
+          <Link href={ROUTES.PRICING} className="text-link">
+            View Pricing & all the details
+            <ArrowRight size={16} />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

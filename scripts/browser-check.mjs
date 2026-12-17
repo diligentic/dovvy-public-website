@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 
-const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:3000';
+const origin = process.env.TEST_ORIGIN || 'http://localhost:3000';
 await mkdir('.qa', { recursive: true });
 const browser = await chromium.launch({
   channel: 'chrome',
@@ -57,11 +57,14 @@ try {
   await page.locator('header a[href*="utm_source=local-check"]').waitFor();
   await page.screenshot({ path: '.qa/home-desktop.png', fullPage: true });
   const demo = page.getByRole('tablist');
-  await demo.locator('#demo-tab-1').click();
-  await page
-    .getByRole('tabpanel')
-    .getByLabel('Name', { exact: true })
-    .fill('Taylor Demo');
+  const panel = page.getByRole('tabpanel');
+  await panel.getByRole('button', { name: 'View back of card' }).click();
+  assert.ok(await panel.getByText('Thoughtful spaces.').isVisible());
+  await panel.getByRole('button', { name: 'View front of card' }).click();
+  await demo.getByRole('tab', { selected: true }).press('ArrowDown');
+  assert.ok(
+    await panel.getByText('Example details for illustration').isVisible(),
+  );
   await demo.locator('#demo-tab-1').press('ArrowDown');
   assert.equal(
     await demo.getByRole('tab', { selected: true }).textContent(),
@@ -70,8 +73,7 @@ try {
   await demo.locator('#demo-tab-3').click();
   assert.ok(await page.getByText('You review and send. Always.').isVisible());
   await page
-    .locator('summary')
-    .filter({ hasText: 'Does Dovvy send emails automatically?' })
+    .getByRole('button', { name: /Does Dovvy send emails automatically\?/ })
     .click();
   assert.ok(
     await page
@@ -81,7 +83,7 @@ try {
       .isVisible(),
   );
   console.log(
-    'PASS demo keyboard navigation, editable fields, draft stage, FAQ, campaign attribution',
+    'PASS card flip, demo keyboard navigation, review and draft stages, FAQ, campaign attribution',
   );
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -107,7 +109,7 @@ try {
         `Overflow on ${path} at ${width}: ${JSON.stringify(overflow)}`,
       );
       if (path === '/' && width <= 640) {
-        const preview = await page.locator('.hero-workflow').boundingBox();
+        const preview = await page.locator('.hero-preview').boundingBox();
         assert.ok(
           preview && preview.x >= 0 && preview.x + preview.width <= width,
           `Mobile product preview must fit at ${width}px`,

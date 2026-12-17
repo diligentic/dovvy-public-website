@@ -51,10 +51,12 @@ export function AudienceSection() {
             );
           })}
         </div>
-        <p className="audience-note">
-          Starting with professionals and small businesses in Canada. Built
-          around one shared workflow.
-        </p>
+        <Reveal>
+          <p className="audience-note">
+            Starting with professionals and small businesses in Canada. Built
+            around one shared workflow.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Eyebrow } from '@/components/ui';
+import { Eyebrow, Reveal } from '@/components/ui';
 import { FinalCTA } from '@/components/common';
 import type { PageDetails } from '@/constants/pages';
 
@@ -19,14 +19,16 @@ export function ContentPage({
   return (
     <main id="main">
       <section className="page-hero">
-        <div className="container">
+        <Reveal className="container">
           <Eyebrow>{page.eyebrow}</Eyebrow>
           <h1>{page.heading}</h1>
           <p>{page.description}</p>
-        </div>
+        </Reveal>
       </section>
       <section className="page-content">
-        <div className={`container ${containerClassName}`}>{children}</div>
+        <Reveal className={`container ${containerClassName}`}>
+          {children}
+        </Reveal>
       </section>
       {showCTA && <FinalCTA {...page.cta} />}
     </main>

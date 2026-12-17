@@ -43,6 +43,7 @@ for (const route of routes) {
 for (const route of [
   '/robots.txt',
   '/sitemap.xml',
+  '/llms.txt',
   '/opengraph-image',
   '/favicon.ico',
   '/branding/dovvy-logo-28f7b248ec.png',
@@ -51,6 +52,14 @@ for (const route of [
   assert.equal((await fetch(`${origin}${route}`)).status, 200, route);
   console.log(`PASS ${route}`);
 }
+const legacyPrivacy = await fetch(`${origin}/privacy-security`, {
+  redirect: 'manual',
+});
+assert.equal(legacyPrivacy.status, 308);
+assert.equal(
+  new URL(legacyPrivacy.headers.get('location'), origin).pathname,
+  '/your-data',
+);
 assert.equal((await fetch(`${origin}/does-not-exist`)).status, 404);
 const send = (body) =>
   fetch(`${origin}/api/contact`, {
@@ -80,14 +89,14 @@ const result = await send({
   topic: 'Support',
   message: 'Local delivery configuration check.',
   consent: 'on',
-  website: '',
+  website: 'local-check',
 });
 assert.equal(
   result.status,
-  503,
-  'Unconfigured contact service must not claim delivery',
+  400,
+  'The honeypot must reject submissions before delivery',
 );
 console.log(
-  'PASS contact validation, origin protection, and truthful delivery status',
+  'PASS contact validation, origin protection, and honeypot rejection',
 );
 console.log('All route checks passed.');

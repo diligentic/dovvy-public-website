@@ -1,12 +1,12 @@
 ﻿import { Check } from 'lucide-react';
 import { SignupLink } from '@/components/common';
-import { Reveal } from '@/components/ui';
 import { ProductVisual } from '@/components/features/demo';
+import { Reveal } from '@/components/ui/reveal';
 
 export function HeroSection() {
   return (
     <section className="hero">
-      <div className="hero-grid-bg" />
+      <div className="hero-particles" aria-hidden="true" />
       <div className="container hero-inner">
         <Reveal className="hero-copy">
           <span className="hero-badge">
@@ -36,7 +36,7 @@ export function HeroSection() {
             <span>100 scans per month for C$14.99 + applicable taxes</span>
           </div>
         </Reveal>
-        <Reveal className="hero-visual" delay={0.15}>
+        <Reveal className="hero-visual">
           <ProductVisual />
         </Reveal>
       </div>

@@ -1,6 +1,6 @@
 export function TermsOfService() {
   return (
-    <div className="prose">
+    <div className="prose legal-prose">
       <p>{'Effective date: November 30, 2026'}</p>
       <p>
         {

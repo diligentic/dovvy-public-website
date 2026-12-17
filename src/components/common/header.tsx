@@ -45,7 +45,12 @@ export function Header() {
         <div ref={menuRef} id="mobile-nav" className="mobile-nav">
           <nav aria-label="Mobile navigation">
             {NAVIGATION.map(([title, href]) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)}>
+              <Link
+                key={href}
+                href={href}
+                aria-current={path === href ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
                 {title}
                 <ChevronRight size={16} />
               </Link>

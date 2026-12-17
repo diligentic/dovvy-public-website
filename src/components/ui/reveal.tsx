@@ -19,24 +19,15 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{
-        opacity: 1,
-        y: 0,
-      }}
-      whileInView={
-        reduced
-          ? {}
-          : {
-              y: [16, 0],
-              opacity: [0.5, 1],
-            }
-      }
+      initial={reduced ? false : { opacity: 0.7, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{
         once: true,
-        amount: 0.1,
+        amount: 0.05,
       }}
       transition={{
-        duration: 0.65,
+        duration: reduced ? 0 : 0.65,
+        ease: 'easeOut',
         delay,
       }}
       {...rest}

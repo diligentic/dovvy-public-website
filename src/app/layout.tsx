@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { Header, Footer, JsonLd } from '@/components/common';
 import { organizationSchema } from '@/lib/structured-data';
 import './globals.css';
+import './design.css';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {

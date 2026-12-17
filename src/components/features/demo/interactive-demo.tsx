@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { CardStage } from './card-stage';
 import { ReviewStage } from './review-stage';
@@ -11,6 +11,7 @@ import { DEMO_STEPS } from '@/constants/demo';
 export function InteractiveDemo() {
   const [step, setStep] = useState(0);
   const [back, setBack] = useState(false);
+  const reducedMotion = useReducedMotion();
   return (
     <div className="demo">
       <div className="demo-sidebar">
@@ -80,14 +81,12 @@ export function InteractiveDemo() {
         <motion.div
           key={step}
           className="demo-content"
-          initial={{
-            opacity: 0,
-          }}
+          initial={reducedMotion ? false : { opacity: 0.8 }}
           animate={{
             opacity: 1,
           }}
           transition={{
-            duration: 0.25,
+            duration: reducedMotion ? 0 : 0.2,
           }}
         >
           {step === 0 ? (
