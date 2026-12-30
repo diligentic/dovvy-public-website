@@ -51,8 +51,13 @@ export function PricingContent() {
           }}
         >
           Checkout takes place on app.dovvy.ca. See our{' '}
-          <Link href={ROUTES.TERMS}>Terms of Service</Link> and{' '}
-          <Link href={ROUTES.PRIVACY}>Privacy Policy</Link>.
+          <Link className="pricing-legal-link" href={ROUTES.TERMS}>
+            Terms of Service
+          </Link>{' '}
+          and{' '}
+          <Link className="pricing-legal-link" href={ROUTES.PRIVACY}>
+            Privacy Policy
+          </Link>.
         </div>
       </div>
     </>
